@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Pessoal de Evolução para 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==================== VARIÁVEIS & RESET ==================== */
+:root{
+  --bg:#f6f8fb;--surface:#fff;--surface-2:#f1f5f9;--text:#263241;--muted:#64748b;
+  --primary:#2563eb;--primary-dark:#1d4ed8;--accent:#0ea5e9;--border:rgba(148,163,184,0.24);
+  --code:#111827;--code-text:#e5e7eb;--green:#0cc35e;--amber:#ffbb00;--red:#dc2626;
+  --nav-bg:#0f172a;--nav-height:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  min-height:100vh;
+}
+/* Fundo quadriculado sutil exclusivo da Home */
+body.is-home{
+  background-color:#f1f5f9;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.14) 1px, transparent 1px);
+  background-size:36px 36px;
+}
+button,input,select,textarea{font-family:'Inter',sans-serif}
+
+/* ==================== ÍCONES CLEAN ARREDONDADOS ==================== */
+.icon-svg{
+  width:18px;
+  height:18px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex-shrink:0;
+}
+.icon-svg.sm{width:15px;height:15px}
+.icon-svg.xs{width:13px;height:13px}
+.icon-svg.lg{width:20px;height:20px}
+
+/* ==================== CHECKBOXES COM SETA BRANCA ==================== */
+input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:18px;
+  height:18px;
+  min-width:18px;
+  min-height:18px;
+  border:1.8px solid rgba(148,163,184,0.55);
+  border-radius:5px;
+  background-color:#fff;
+  cursor:pointer;
+  transition:background-color .15s, border-color .15s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+input[type="checkbox"]:hover{border-color:var(--green)}
+input[type="checkbox"]:checked{
+  background-color:var(--green);
+  border-color:var(--green);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 8.4l3 3 6.6-6.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:12px 12px;
+}
+
+/* ==================== NAVBAR SUPERIOR ==================== */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  height:var(--nav-height);
+  background:var(--nav-bg);
+  color:#e2e8f0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  gap:16px;
+  box-shadow:0 4px 18px rgba(15,23,42,.15);
+}
+.nav-brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#fff;
+  font-size:20px;
+  font-weight:800;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:6px 4px;
+  transition:.15s;
+}
+.nav-brand:hover{opacity:.9}
+.nav-links{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex:1;
+}
+.nav-link{
+  background:transparent;
+  border:none;
+  color:#cbd5e1;
+  font-size:13.5px;
+  font-weight:600;
+  padding:8px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:.2s;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.nav-link:hover{background:#1e293b;color:#fff}
+.nav-link.active{background:rgba(255,255,255,.16);color:#fff}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.sos-btn{
+  background:linear-gradient(135deg,#dc2626,#d90606);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:9px 18px;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(220,38,38,.35);
+  transition:.2s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.sos-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.hamburger{
+  display:none;
+  background:#1e293b;
+  border:1px solid rgba(255,255,255,.12);
+  color:#fff;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+.mobile-menu{
+  display:none;
+  position:fixed;
+  top:var(--nav-height);
+  left:0;
+  right:0;
+  background:#0f172a;
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:14px 20px 20px;
+  z-index:39;
+  box-shadow:0 14px 28px rgba(15,23,42,.25);
+  flex-direction:column;
+  gap:8px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{width:100%;justify-content:flex-start;border-radius:10px;padding:11px 14px;font-size:14px}
+
+/* ==================== MAIN & VIEWS ==================== */
+.main{max-width:1240px;margin:0 auto;padding:28px 28px 72px}
+.view{display:none;animation:fadeIn .22s ease}
+.view.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.home-wrapper{
+  min-height:calc(100vh - var(--nav-height) - 100px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 0;
+}
+.hero{
+  background:linear-gradient(135deg,#ffffff,#f8fbff);
+  border:1px solid rgba(59,130,246,0.22);
+  border-radius:20px;
+  padding:44px 40px;
+  max-width:780px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 14px 36px rgba(15,23,42,.08);
+}
+.hero .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);font-weight:800}
+.hero h1{font-size:38px;line-height:1.15;margin:10px 0 14px;color:#0f172a}
+.hero p{font-size:16px;color:var(--muted);max-width:640px;margin:0 auto}
+
+.section-header{margin-bottom:22px}
+.section-header h2{
+  font-size:27px;
+  line-height:1.25;
+  color:#0f172a;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.subnav a{
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  color:#475569;
+  background:#fff;
+  border:1px solid var(--border);
+  padding:7px 14px;
+  border-radius:999px;
+  transition:.15s;
+}
+.subnav a:hover{border-color:var(--primary);color:var(--primary);background:#eff6ff}
+
+h3{font-size:19px;margin:22px 0 10px;color:#1e293b}
+h4{font-size:15px;margin:16px 0 8px;color:#334155}
+p{margin:0 0 12px;color:#475569}
+ul,ol{margin:0 0 14px 22px;color:#475569}
+li{margin:5px 0}
+hr{border:0;border-top:1px solid rgba(15,23,42,0.14);margin:24px 0}
+
+/* ==================== CARDS & GRIDS ==================== */
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.card-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0;align-items:stretch}
+.card{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 3px 12px rgba(15,23,42,.04);
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:break-word;
+  word-break:break-word;
+}
+.card h3{margin:0 0 8px;font-size:17px;color:#0f172a;padding-right:34px}
+.card p{font-size:14px;margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.card-dark{background:#0f172a;color:#e2e8f0;border-color:rgba(30,41,59,0.55)}
+.card-dark h3{color:#fff;padding-right:0}
+.card-dark p,.card-dark li{color:#cbd5e1}
+
+/* Botões de ícone discretos no canto superior direito (hover) */
+.card-action-btn{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:32px;
+  height:32px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#fff;
+  color:#475569;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  opacity:0;
+  transform:scale(0.92);
+  transition:opacity .16s ease, transform .16s ease, color .15s, border-color .15s, background-color .15s;
+  box-shadow:0 4px 12px rgba(15,23,42,.08);
+  z-index:5;
+}
+.card:hover .card-action-btn,
+.card:focus-within .card-action-btn,
+.card-action-btn.always-show{
+  opacity:1;
+  transform:scale(1);
+}
+.card-action-btn:hover{
+  color:var(--primary);
+  border-color:#bfdbfe;
+  background:#eff6ff;
+}
+
+/* ==================== RICH TEXT MINI-TOOLBAR ==================== */
+.rt-wrapper{margin-top:6px;min-width:0;max-width:100%}
+.rt-toolbar{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-wrap:wrap;
+  background:#f8fafc;
+  border:1px solid rgba(148,163,184,0.34);
+  border-bottom:none;
+  border-radius:10px 10px 0 0;
+  padding:5px 8px;
+}
+.rt-btn{
+  border:none;
+  background:transparent;
+  color:#334155;
+  height:28px;
+  min-width:28px;
+  padding:0 7px;
+  border-radius:6px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:.12s;
+}
+.rt-btn:hover{background:#e2e8f0;color:#0f172a}
+.rt-btn.active{background:#dbeafe;color:var(--primary);box-shadow:inset 0 0 0 1px #93c5fd}
+.rt-sep{width:1px;height:18px;background:rgba(148,163,184,0.35);margin:0 4px}
+.rt-editor{
+  min-height:90px;
+  width:100%;
+  max-width:100%;
+  padding:10px 12px;
+  border:1px solid rgba(148,163,184,0.34);
+  border-radius:0 0 10px 10px;
+  background:#fff;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.6;
+  outline:none;
+  transition:.15s;
+  overflow-wrap:break-word;
+  word-break:break-word;
+  white-space:pre-wrap;
+}
+.rt-editor:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+.rt-editor hr{
+  border:0;
+  border-top:1px solid rgba(15,23,42,0.16);
+  margin:10px 0;
+}
+.rt-editor ul{margin:4px 0 4px 18px}
+.rt-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+}
+
+/* Conteúdo formatado salvo */
+.editable-content{
+  font-size:14px;
+  color:#0f172a;
+  line-height:1.65;
+  overflow-wrap:break-word;
+  word-break:break-word;
+  max-width:100%;
+}
+.editable-content ul{margin:6px 0 8px 18px;color:#0f172a}
+.editable-content p{color:#0f172a}
+.editable-content hr{border:0;border-top:1px solid rgba(15,23,42,0.16);margin:10px 0}
+.editable-content p{margin-bottom:6px}
+.editable-content p:last-child{margin-bottom:0}
+
+/* ==================== MENU FLUTUANTE DE ÁREA PRIORITÁRIA ==================== */
+.floating-menu-wrap{
+  position:absolute;
+  top:14px;
+  right:14px;
+  z-index:15;
+}
+.floating-menu-wrap .card-action-btn{
+  position:static;
+}
+.floating-menu{
+  position:absolute;
+  top:38px;
+  right:0;
+  min-width:175px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(15,23,42,.14);
+  padding:6px;
+  display:none;
+  flex-direction:column;
+  gap:2px;
+  z-index:20;
+}
+.floating-menu.open{display:flex;animation:fadeIn .14s ease}
+.floating-menu button{
+  border:none;
+  background:transparent;
+  color:#334155;
+  font-size:13px;
+  font-weight:600;
+  padding:8px 10px;
+  border-radius:8px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:.12s;
+}
+.floating-menu button:hover{background:#f1f5f9;color:#0f172a}
+.floating-menu button.danger:hover{background:#fef2f2;color:var(--red)}
+
+/* ==================== CALLOUTS ==================== */
+.callout{border:1px solid var(--border);border-left:4px solid rgba(37,99,235,0.65);background:#f8fafc;padding:16px 18px;border-radius:10px;margin:16px 0;font-size:14.5px}
+.callout strong{color:#0f172a}
+.callout.neutral{border-left-color:rgba(148,163,184,0.28);border-left-width:1px;background:#f8fafc}
+.callout.blue{border-left-color:rgba(37,99,235,0.75);background:#eff6ff;border-color:rgba(59,130,246,0.28);border-left-width:4px}
+.callout.green{border-left-color:rgba(12,195,94,0.7);background:#f0fdf4;border-color:rgba(12,195,94,0.22)}
+.callout.amber{border-left-color:rgba(245,158,11,0.75);background:#fffbeb;border-color:rgba(245,158,11,0.24)}
+.callout.red{border-left-color:rgba(220,38,38,0.72);background:#fef2f2;border-color:rgba(220,38,38,0.22)}
+.sos-topic{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;color:var(--primary)}
+.callout.red .sos-topic{color:var(--red)}
+.callout.amber .sos-topic{color:#ff9d00}
+.callout.green .sos-topic{color:#059669}
+
+/* Accordion SMART na Camada 2 */
+.smart-accordion{
+  padding:0;
+  overflow:hidden;
+  background:#f8fafc !important;
+  border:1px solid rgba(59,130,246,0.25) !important;
+  border-left:5px solid #1d4ed8 !important;
+}
+.smart-toggle{
+  width:100%;
+  background:#f8fafc;
+  border:none;
+  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:14px;
+  font-weight:800;
+  color:#1d4ed8;
+  cursor:pointer;
+  text-align:left;
+  transition:background-color .15s ease;
+}
+.smart-toggle:hover{background:#eff6ff}
+.smart-chevron{color:#1d4ed8;display:inline-flex;transition:transform .2s ease}
+.smart-accordion.closed .smart-chevron{transform:rotate(-90deg)}
+.smart-body{padding:10px 16px 14px;border-top:1px solid rgba(59,130,246,0.16);background:#f8fafc}
+.smart-accordion.closed .smart-body{display:none}
+
+/* ==================== TAGS & PILLS ==================== */
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#eff6ff;color:#1d4ed8;border:1px solid rgba(59,130,246,0.26);padding:3px 9px;border-radius:999px;margin:3px 4px 3px 0}
+.smart-body .tag{
+  background:#eff6ff;
+  color:#1d4ed8;
+  border:1px solid #3b82f6;
+  padding:4px 11px;
+}
+
+.area-selector{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.area-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  border:1.5px solid var(--border);
+  color:#334155;
+  padding:8px 12px 8px 15px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:13.5px;
+  cursor:pointer;
+  transition:.2s;
+}
+.area-pill:hover{border-color:var(--primary);color:var(--primary)}
+.area-pill.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+.area-pill-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  border:none;
+  background:rgba(15,23,42,0.08);
+  color:inherit;
+  font-size:12px;
+  line-height:1;
+  cursor:pointer;
+  transition:.15s;
+}
+.area-pill.active .area-pill-close{background:rgba(255,255,255,0.22);color:#fff}
+.area-pill-close:hover{background:#dc2626 !important;color:#fff !important}
+
+/* ==================== FORMS & INPUTS ==================== */
+label.field-label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:12px 0 5px}
+input[type="text"],input[type="number"],input[type="time"],select,textarea{
+  width:100%;
+  font-size:14px;
+  color:var(--text);
+  background:#fff;
+  border:1px solid rgba(148,163,184,0.34);
+  border-radius:10px;
+  padding:10px 12px;
+  transition:.15s;
+  outline:none;
+}
+input[type="text"]:focus,input[type="number"]:focus,input[type="time"]:focus,select:focus,textarea:focus{
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+}
+textarea{min-height:76px;resize:vertical}
+textarea.auto-grow{
+  min-height:42px;
+  overflow:hidden;
+  resize:none;
+  line-height:1.5;
+  padding:9px 12px;
+}
+textarea.auto-grow-lg{
+  min-height:76px;
+  overflow:hidden;
+  resize:none;
+  line-height:1.55;
+  padding:10px 12px;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--primary);color:#fff;border:none;border-radius:9px;padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn:hover{background:var(--primary-dark)}
+.btn-secondary{background:#e2e8f0;color:#1e293b}
+.btn-secondary:hover{background:#cbd5e1}
+.btn-danger{background:#fee2e2;color:#b91c1c;padding:5px 10px;font-size:12px}
+.btn-danger:hover{background:#fecaca}
+.btn-sm{padding:6px 11px;font-size:12.5px}
+
+/* ==================== TABS (TRIMESTRES - RESPONSIVO) ==================== */
+.tabs{
+  display:flex;
+  gap:8px;
+  width:100%;
+  margin:16px 0 18px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+}
+.tab-btn{
+  flex:1;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  color:#475569;
+  padding:10px 12px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  transition:.2s;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  line-height:1.25;
+}
+.tab-btn small{font-size:11px;font-weight:500;opacity:.8;margin-top:2px}
+.tab-btn:hover{background:#e2e8f0;color:#0f172a}
+.tab-btn.active{background:#0f172a;color:#fff;border-color:#0f172a}
+
+.area-dropdown-bar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 14px;
+  margin-bottom:16px;
+}
+.area-dropdown-bar label{
+  font-size:13px;
+  font-weight:700;
+  color:#334155;
+  white-space:nowrap;
+}
+.area-dropdown-bar select{
+  max-width:300px;
+  padding:8px 12px;
+  font-weight:600;
+}
+
+/* ==================== CHECKLISTS ==================== */
+.checklist{background:#ecfdf5;border:1px solid rgba(12,195,94,0.25);border-radius:14px;padding:20px;margin:14px 0}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:7px 6px;border-radius:8px;cursor:pointer;transition:.15s}
+.check-item:hover{background:rgba(22,163,74,.06)}
+.check-item input[type="checkbox"]{margin-top:3px}
+.check-item.checked span{text-decoration:line-through;color:#64748b}
+
+/* Dropdowns padronizados */
+select option{color:#0f172a;background:#fff}
+select option:hover,
+select option:checked,
+select option:focus{background:#2563eb;color:#fff}
+.habits-month-select{color:#0f172a !important}
+.habits-month-select.has-selection{color:#1d4ed8 !important}
+
+/* ==================== CAMADA 3 (NOVA): HÁBITOS ==================== */
+.habits-toolbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.habits-month-select{
+  width:auto !important;
+  min-width:170px;
+  font-weight:700 !important;
+  color:var(--primary) !important;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  border-radius:12px !important;
+  padding:9px 14px !important;
+  box-shadow:0 3px 10px rgba(15,23,42,.05);
+}
+.habits-card-wrap{
+  position:relative;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);
+  padding:16px 14px 12px;
+  margin-bottom:16px;
+}
+.habits-scroll{
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(148,163,184,0.45) transparent;
+}
+.habits-scroll::-webkit-scrollbar{height:6px}
+.habits-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.45);border-radius:999px}
+
+.habits-grid{
+  display:grid;
+  align-items:stretch;
+  min-width:980px;
+  position:relative;
+}
+.habits-grid::before,
+.habits-grid::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:rgba(148,163,184,0.32);
+  pointer-events:none;
+  z-index:4;
+}
+.habits-grid::before{display:none}
+.habits-grid::after{left:var(--checkbox-border-right,100%)}
+.h-row{
+  display:contents;
+}
+.h-cell{
+  padding:9px 2px;
+  border-bottom:1px solid rgba(148,163,184,0.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  font-size:13px;
+}
+.h-header .h-cell{
+  border-bottom:.75px solid rgba(148,163,184,0.32);
+  font-weight:700;
+  color:#0f172a;
+  font-size:12px;
+  padding-top:4px;
+  padding-bottom:8px;
+  min-height:48px;
+  align-items:flex-end;
+}
+.h-name-cell{
+  justify-content:flex-start;
+  padding:9px 12px 9px 6px;
+  font-weight:600;
+  color:#1e293b;
+  border-right:.75px solid rgba(148,163,184,0.32);
+  position:sticky;
+  left:0;
+  background:#fff;
+  z-index:3;
+  white-space:normal !important;
+  line-height:1.38;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.h-qtd-cell{
+  font-weight:700;
+  color:#334155;
+  font-size:12.5px;
+  border-right:.75px solid rgba(148,163,184,0.32);
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding-left:0;
+  padding-right:0;
+}
+.h-day-head{
+  flex-direction:column;
+  justify-content:space-between !important;
+  align-items:center !important;
+  gap:4px;
+  line-height:1.1;
+  padding-top:2px !important;
+  padding-bottom:6px !important;
+}
+.h-day-num{font-size:11.5px;font-weight:700;color:#0f172a;margin-top:2px;transform:translateY(-5px)}
+.h-day-wk{font-size:9.5px;font-weight:700;color:#64748b;letter-spacing:.02em}
+.h-day-head.is-today:hover{background:#e2e8f0;border-radius:6px}
+.h-chk{
+  width:16px !important;
+  height:16px !important;
+  min-width:16px !important;
+  min-height:16px !important;
+  border-radius:4px !important;
+}
+.h-chk:checked{background-size:10px 10px}
+.h-total-cell{
+  border-left:0;
+  font-weight:700;
+  font-size:12.5px;
+  color:#0f172a;
+  gap:3px;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:6px 0;
+}
+.h-goal-input{
+  width:42px !important;
+  padding:3px 4px !important;
+  font-size:12px !important;
+  text-align:center;
+  border-radius:6px !important;
+}
+.h-name-textarea{
+  width:100% !important;
+  min-height:36px;
+  padding:5px 7px !important;
+  font-size:12.5px !important;
+  font-weight:600;
+  border-radius:6px !important;
+  resize:none;
+  overflow:hidden;
+  line-height:1.38;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.h-goal-wrap{display:inline-flex;align-items:center;gap:3px}
+.h-repeat-btn{
+  width:22px;height:22px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);
+  background:#f8fafc;color:#64748b;display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;transition:.15s;
+}
+.h-repeat-btn:hover{border-color:#94a3b8;color:#334155;background:#f1f5f9}
+.h-prog-cell{
+  gap:6px;
+  font-weight:700;
+  font-size:12.5px;
+  color:#0f172a;
+}
+.h-status-emoji{font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.h-edit-actions{display:flex;align-items:center;justify-content:center;gap:4px}
+
+.habits-pencil-btn{
+  position:absolute;
+  top:-28px;
+  right:6px;
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#64748b;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity .16s ease, color .15s, background-color .15s, border-color .15s;
+  z-index:12;
+}
+.habits-card-wrap:hover .habits-pencil-btn,
+.habits-card-wrap.editing .habits-pencil-btn,
+.habits-pencil-btn.active{opacity:1}
+.habits-pencil-btn:hover{color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe}
+.habits-pencil-btn.active{color:#1d4ed8;background:#eff6ff;border-color:#93c5fd}
+
+/* Linha inferior: Troféus (estreito) | Gráfico alinhado às checkboxes | Insights */
+.habits-bottom-3col{
+  display:grid;
+  grid-template-columns:120px 1fr 250px;
+  gap:0;
+  align-items:stretch;
+}
+.habits-trophy-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px 12px;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  margin-right:10px;
+}
+.habits-chart-card-clean{
+  position:relative;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);
+  padding:12px 0 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+}
+.habits-chart-scroll{
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(148,163,184,0.45) transparent;
+}
+.habits-chart-scroll::-webkit-scrollbar{height:6px}
+.habits-chart-scroll::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.45);border-radius:999px}
+.habits-chart-scroll #habitsChartContainer{min-width:0}
+.habits-chart-legend{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#475569;
+  margin-top:8px;
+}
+.habits-chart-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#2563eb;
+  display:inline-block;
+  flex-shrink:0;
+}
+.habits-chart-tooltip{
+  position:fixed;pointer-events:none;background:rgba(15,23,42,0.88);color:#fff;
+  padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:600;
+  box-shadow:0 8px 20px rgba(15,23,42,.25);opacity:0;transform:translate(-50%,-115%);
+  transition:opacity .12s ease;z-index:120;white-space:nowrap;
+}
+.habits-chart-tooltip.show{opacity:1}
+
+.habits-insights-card{
+  position:relative;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px 18px;
+  box-shadow:0 4px 16px rgba(15,23,42,.04);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  margin-left:0;
+}
+#insightsContent{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  flex:1;
+  gap:14px;
+}
+.insight-row{font-size:12.5px;line-height:1.45;color:#0f172a}
+.insight-row strong{display:block;font-size:11.5px;font-weight:800;color:#0f172a;margin-bottom:3px}
+.insight-row span{color:#475569;font-size:12.5px;display:block}
+
+@media(max-width:1100px){
+  .habits-bottom-3col{grid-template-columns:1fr;gap:14px}
+  .habits-trophy-card,.habits-insights-card{margin:0}
+}
+
+/* ==================== CAMADA 4: CADERNOS ==================== */
+.kb-toolbar{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin:14px 0 22px;
+  flex-wrap:wrap;
+  padding-left:38px;
+}
+.kb-search-wrap{position:relative;flex:1;min-width:220px}
+.kb-search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#94a3b8;pointer-events:none;display:flex}
+.kb-search-input{padding-left:40px !important;border-radius:999px !important;background:#fff !important}
+
+.kb-row-outer{position:relative;padding-left:38px;margin-bottom:18px}
+.kb-outer-controls{
+  position:absolute;left:2px;top:10px;width:30px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  opacity:0;transition:opacity .15s ease;z-index:6;
+}
+.kb-row-outer:hover .kb-outer-controls,
+.kb-row-outer.editing .kb-outer-controls{opacity:1}
+
+.kb-block{
+  background:#fff;
+  border:1px solid rgba(148,163,184,0.20);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 3px 12px rgba(15,23,42,.03);
+  transition:border-color .15s, box-shadow .15s, opacity .15s;
+}
+.kb-row-outer.dragging .kb-block{opacity:.55;border-color:var(--primary)}
+.kb-row-outer.drag-over .kb-block{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.kb-header-wrap{display:flex;align-items:center;background:#fff;padding:4px 12px;transition:.2s}
+.kb-header-wrap:hover{background:#f8fafc}
+.kb-header{flex:1;background:transparent;border:none;padding:14px 8px;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer}
+.kb-title{font-size:17.5px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:10px}
+.kb-title-input{font-size:16.5px !important;font-weight:700 !important;padding:6px 10px !important;max-width:480px}
+.kb-icon-btn{
+  width:26px;height:26px;border-radius:6px;border:none;background:transparent;color:#64748b;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;
+}
+.kb-icon-btn:hover{background:#e2e8f0;color:#0f172a}
+.kb-icon-btn.active{background:#eff6ff;color:var(--primary)}
+.kb-icon-btn.danger:hover{background:#fee2e2;color:var(--red)}
+.kb-drag-handle{cursor:grab}
+.kb-drag-handle:active{cursor:grabbing}
+.kb-chevron{color:var(--muted);transition:.25s;display:inline-flex}
+.kb-block.open .kb-chevron{transform:rotate(180deg)}
+
+.kb-body{display:none;padding:0 22px 22px;border-top:1px solid rgba(148,163,184,0.18)}
+.kb-block.open .kb-body{display:block;padding-top:16px}
+
+.kb-subtabs{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(148,163,184,0.18);
+}
+.kb-subtab{
+  background:#fff;border:1px solid rgba(148,163,184,0.24);color:#475569;
+  font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.15s;
+}
+.kb-subtab:hover{border-color:var(--primary);color:var(--primary);background:#eff6ff}
+.kb-subtab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.kb-subtab-edit{
+  display:inline-flex;align-items:center;gap:4px;background:#f8fafc;
+  border:1px solid rgba(148,163,184,0.25);border-radius:999px;padding:2px 6px 2px 10px;
+}
+.kb-subtab-edit.active{border-color:var(--primary);background:#eff6ff}
+.kb-subtab-input{border:none !important;background:transparent !important;padding:2px 2px !important;font-size:12.5px !important;font-weight:600;color:#0f172a;width:95px !important;box-shadow:none !important}
+.kb-subtab-del{width:18px;height:18px;border-radius:50%;border:none;background:rgba(15,23,42,0.08);color:#475569;font-size:11px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.kb-subtab-del:hover{background:#dc2626;color:#fff}
+.kb-subtab-add{background:#eff6ff;border:1px dashed rgba(37,99,235,0.45);color:var(--primary);font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+
+.kb-card{position:relative;margin-bottom:12px;transition:box-shadow .15s, border-color .15s}
+.kb-card.editing-focus{box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.kb-card-toolbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  background:#fff;border:1px solid rgba(148,163,184,0.28);border-bottom:none;border-radius:8px 8px 0 0;padding:5px 8px;
+}
+.kb-card-colors{display:flex;align-items:center;gap:6px}
+.color-dot{width:18px;height:18px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .12s, border-color .12s}
+.color-dot:hover{transform:scale(1.15)}
+.color-dot.active{border-color:#0f172a;transform:scale(1.1)}
+.color-dot.c-neutral{background:#94a3b8}
+.color-dot.c-blue{background:#2563eb}
+.color-dot.c-red{background:#dc2626}
+.color-dot.c-amber{background:#f59e0b}
+.color-dot.c-green{background:#0cc35e}
+.kb-card-editor{
+  min-height:54px;padding:8px 10px;background:#fff;border:1px solid rgba(148,163,184,0.28);
+  border-radius:0 0 8px 8px;font-size:14px;line-height:1.6;outline:none;overflow-wrap:break-word;word-break:break-word;
+}
+.kb-card-editor ul{margin:4px 0 4px 18px}
+.kb-card-editor hr{border:0;border-top:1px solid rgba(15,23,42,0.16);margin:8px 0}
+.kb-card-add-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(148,163,184,0.28)}
+
+/* ==================== POMODORO ==================== */
+.pomo-box{background:#0f172a;color:#fff;border-radius:14px;padding:18px;text-align:center}
+.pomo-time{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:6px 0 12px;color:#38bdf8}
+.pomo-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ==================== TABELAS (LIVROS) ==================== */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);background:#fff;margin:16px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+th{background:#0f172a;color:#fff;text-align:left;padding:12px 14px;white-space:nowrap}
+td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top}
+tr:hover td{background:#f8fafc}
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0;background:#fff;padding:14px;border-radius:12px;border:1px solid var(--border)}
+.filter-bar select,.filter-bar input{width:auto;min-width:180px;flex:1}
+
+/* ==================== MODAL SOS ==================== */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-overlay.open{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:680px;width:100%;max-height:90vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 48px rgba(15,23,42,.3);border:1px solid var(--border);
+}
+.modal-header{background:linear-gradient(135deg,#dc2626,#d90606);color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-header h3{margin:0;color:#fff;font-size:20px}
+.modal-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(255,255,255,.35)}
+.modal-body{padding:22px 24px;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.4) transparent}
+
+/* ==================== BOTÃO FLUTUANTE VOLTAR AO TOPO ==================== */
+.back-to-top{
+  position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;
+  background:#ffffff;color:#0f172a;border:1px solid var(--border);box-shadow:0 8px 24px rgba(15,23,42,.14);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(0.92);
+  pointer-events:none;transition:opacity .22s ease, transform .22s ease, background-color .15s, border-color .15s;z-index:50;
+}
+.back-to-top.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.back-to-top:hover{background:#f8fafc;border-color:#cbd5e1;color:var(--primary);box-shadow:0 12px 28px rgba(15,23,42,.18)}
+
+/* ==================== TOAST & FOOTER ==================== */
+.toast{position:fixed;bottom:82px;right:24px;background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(15,23,42,.25);opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none;z-index:200;display:flex;align-items:center;gap:8px}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--border)}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media(max-width:1100px){
+  .nav-links{display:none}
+  .hamburger{display:inline-flex}
+  .card-grid-3,.card-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .navbar{padding:0 14px}
+  .nav-brand{font-size:18px}
+  .sos-btn{padding:8px 12px;font-size:12.5px}
+  .main{padding:20px 16px 56px}
+  .hero{padding:32px 22px}
+  .hero h1{font-size:27px}
+  .section-header h2{font-size:22px}
+  .tabs{flex-direction:column}
+  .tab-btn{width:100%}
+  .area-dropdown-bar select{max-width:100%}
+  .back-to-top{bottom:18px;right:18px;width:42px;height:42px}
+  .toast{bottom:70px;right:18px}
+  .kb-outer-controls,.card-action-btn{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR SUPERIOR ==================== -->
+<header class="navbar">
+  <button type="button" class="nav-brand" data-view="home">🚀 Plano de Evolução 2027</button>
+
+  <nav class="nav-links" aria-label="Navegação principal">
+    <button type="button" class="nav-link" data-view="home">🏠 Início</button>
+    <button type="button" class="nav-link" data-view="camada1">🧭 Norte &amp; Identidade</button>
+    <button type="button" class="nav-link" data-view="camada2">⚡ Painel de Execução</button>
+    <button type="button" class="nav-link" data-view="camada3">🌱 Hábitos</button>
+    <button type="button" class="nav-link" data-view="camada4">📚 Base de Conhecimento</button>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="sos-btn" id="openSosBtn" type="button">SOS</button>
+    <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Abrir menu" aria-expanded="false">
+      <svg class="icon-svg lg" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MENU MOBILE -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <button type="button" class="nav-link" data-view="home">🏠 Início</button>
+  <button type="button" class="nav-link" data-view="camada1">🧭 Norte &amp; Identidade</button>
+  <button type="button" class="nav-link" data-view="camada2">⚡ Painel de Execução</button>
+  <button type="button" class="nav-link" data-view="camada3">🌱 Hábitos</button>
+  <button type="button" class="nav-link" data-view="camada4">📚 Base de Conhecimento</button>
+</nav>
+
+<!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+<main class="main" id="top">
+
+  <!-- ==================== HOME ==================== -->
+  <section class="view active" id="view-home">
+    <div class="home-wrapper">
+      <div class="hero">
+        <div class="eyebrow">Sistema Pessoal • Forja dos Leões</div>
+        <h1 style="font-size:xxx-large; font-weight: 800;">Plano de Evolução para <b>2027</b></h1><br>
+        <p style="font-size:small">Não subestime o poder de melhorar 1% todos os dias. Um novo ano não exige uma nova versão perfeita de nós mesmos, mas uma versão mais consciente, presente e focado naquilo que realmente importa para colhermos bons frutos no futuro. Falhar acontece, mas o importante é continuar. Estude, se afaste das distrações e corra atrás poucos objetivos bem definidos e você terá orgulho de si mesmo no final. Você é capaz e não está sozinho! Deus ama você.</p><br>
+        <p style="font-size:small">Evoluir dói, cansa e exige paciência. BOM VOCÊ SE TORNA!<br><strong><em>"Menos promessas em janeiro, mais constância até dezembro de 2027."</em></strong></p><br>
+        <p style="font-size:small">Unindo autoconhecimento, ciclos de 12 semanas, rotina diária e blindagem mental em um único lugar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAMADA 1 ==================== -->
+  <section class="view" id="view-camada1">
+    <div class="section-header">
+      <h2>🧭 Camada 1: Norte, Identidade &amp; Alicerce Mental</h2>
+      <div class="subnav">
+        <a href="#proposito">Propósito e Visão 2027</a>
+        <a href="#area-prioritaria">Área Prioritária Atual</a>
+        <a href="#blindagem">3 Lembretes de Blindagem</a>
+      </div>
+    </div>
+
+    <div id="proposito" class="card-grid-3"></div>
+
+    <div class="callout amber">
+      <strong>❓ Pergunta-âncora:</strong> <em>"SE VOCÊ CONTINUAR COMO ESTÁ HOJE, ONDE VAI ESTAR NO DIA 31 DE DEZEMBRO DE 2027?"</em>
+    </div>
+
+    <div id="area-prioritaria" class="card" style="margin-top:20px">
+      <div class="floating-menu-wrap">
+        <button type="button" class="card-action-btn" id="areaMenuBtn" title="Gerenciar áreas" aria-label="Gerenciar áreas">
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <div class="floating-menu" id="areaFloatingMenu">
+          <button type="button" id="menuAddArea">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Adicionar área
+          </button>
+          <button type="button" id="menuEditArea">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Editar área
+          </button>
+          <button type="button" id="menuDeleteArea" class="danger">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Excluir área
+          </button>
+          <button type="button" id="menuExitAreaMode">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sair
+          </button>
+        </div>
+      </div>
+
+      <h3>🎯 Área Prioritária Atual em 2027</h3>
+      <p style="font-size:13.5px">Você pode ter metas em várias áreas, mas para organizar o foco deve ter uma prioridade clara. Clique na área para destacar ou use os 3 pontinhos para editar ou excluir.</p>
+      <div id="areaModeBanner" style="display:none;margin-bottom:10px;font-size:12.5px;font-weight:700;color:var(--primary)"></div>
+      <div class="area-selector" id="areaSelector"></div>
+      <p id="areaStatus" style="font-size:13px;color:var(--primary);font-weight:700;margin-top:6px"></p>
+    </div>
+
+    <div id="blindagem" style="margin-top:20px">
+      <h3>🛡️ 3 Lembretes Fixos de Blindagem Mental</h3>
+      <div class="card-grid-3">
+        <div class="card card-dark">
+          <h3>💎 Merecimento</h3>
+          <p>Resultados inteligentes são merecidos, sem precisar de autossabotagem ou sofrimento extremo. Reconheça seu valor para destravar a ação.</p>
+        </div>
+        <div class="card card-dark">
+          <h3>🌊 Constância no Tédio</h3>
+          <p>Todo projeto importante fica entediante após a idealização inicial — o resultado pertence a quem atravessa o tédio da execução.</p>
+        </div>
+        <div class="card card-dark">
+          <h3>🔄 Foco no Processo, Não na Perfeição</h3>
+          <p>Perfeccionismo é máscara do medo de falhar e ser julgado; excelência real vem da repetição diária e compromisso com o processo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAMADA 2 ==================== -->
+  <section class="view" id="view-camada2">
+    <div class="section-header">
+      <h2>⚡ Camada 2: Painel de Execução</h2>
+      <div class="subnav">
+        <a href="#ciclos12">4 Ciclos de 12 Semanas</a>
+        <a href="#pareto">Filtro Pareto (80/20)</a>
+        <a href="#rotina">Rotina Diária &amp; Foco</a>
+        <a href="#revisao">Revisão de Domingo</a>
+      </div>
+    </div>
+
+    <div id="ciclos12" class="card">
+      <h3>📅 1. Planejamento em 4 Ciclos de 12 Semanas</h3>
+      <p style="font-size:13.5px">Crie urgência e ação focada com mini-anos trimestrais. Máximo de 3 metas por área.</p>
+
+      <div class="callout blue smart-accordion" id="smartAccordion" style="margin:12px 0">
+        <button type="button" class="smart-toggle" id="smartToggleBtn" aria-expanded="true">
+          <span>Critérios SMART</span>
+          <span class="smart-chevron">
+            <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
+        </button>
+        <div class="smart-body">
+          <span class="tag">S — Específico</span> clara, objetiva e detalhada<br>
+          <span class="tag">M — Mensurável</span> capaz de ser medida<br>
+          <span class="tag">A — Alcançável</span> alcançável e desafiadora<br>
+          <span class="tag">R — Relevante</span> impacto positivo e importante p/ você<br>
+          <span class="tag">T — Temporal</span> prazo determinado
+        </div>
+      </div>
+
+      <div class="tabs" id="triTabs">
+        <button type="button" class="tab-btn active" data-tri="t1"><span>TRIMESTRE 1 </span><small>JAN - FEV - MAR (Semana 1–12)</small></button>
+        <button type="button" class="tab-btn" data-tri="t2"><span>TRIMESTRE 2 </span><small>ABR - MAI - JUN (Semana 13–24)</small></button>
+        <button type="button" class="tab-btn" data-tri="t3"><span>TRIMESTRE 3 </span><small>JUL - AGO - SET (Semana 25–36)</small></button>
+        <button type="button" class="tab-btn" data-tri="t4"><span>TRIMESTRE 4 </span><small>OUT - NOV - DEZ (Semana 37–48)</small></button>
+        <button type="button" class="tab-btn" data-tri="y2027"><span>2027</span><small>Visão Anual</small></button>
+      </div>
+
+      <div class="area-dropdown-bar">
+        <label for="execAreaSelect">Área das Metas:</label>
+        <select id="execAreaSelect"></select>
+      </div>
+
+      <div id="triPanelContent"></div>
+
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <label class="field-label" for="compromisso_externo_fixo" style="margin-top:0">🤝 Compromisso Externo (Fixo para todos os trimestres e áreas):</label>
+        <input type="text" id="compromisso_externo_fixo" class="persist" placeholder="Nome da pessoa de confiança com quem compartilhei este plano...">
+      </div>
+    </div>
+
+    <div id="pareto" class="card" style="margin-top:20px">
+      <h3>⚖️ 2. Filtro Pareto (80/20) da Semana</h3>
+      <div class="callout amber" style="margin:10px 0 14px">
+        <strong>Pergunta-guia:</strong> <em>"Quais são os 20% de ações desta semana que realmente movem minhas metas e geram 80% do resultado?"</em>
+      </div>
+      <div class="card-grid">
+        <div>
+          <label class="field-label" for="pareto_essencial">✅ Ações Essenciais (20% que geram 80% do resultado):</label>
+          <textarea id="pareto_essencial" class="persist auto-grow-lg" placeholder="Ex: Concluir módulo X de AI &amp; Agentic Engineering, prática diária de inglês..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="pareto_nao">🚫 O que precisa receber um "NÃO" (Desapego / Enchimento de linguiça):</label>
+          <textarea id="pareto_nao" class="persist auto-grow-lg" placeholder="Ex: Reuniões sem pauta, tarefas de baixa alavancagem, distrações..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div id="rotina" class="card-grid" style="margin-top:20px">
+      <div class="card">
+        <h3>⏱️ 3. Rotina Diária &amp; Bloco de Foco</h3>
+        <label class="field-label" for="big_win">🏆 Big Win do Dia (A Grande Conquista — faça logo cedo):</label>
+        <input type="text" id="big_win" class="persist" placeholder="Qual é a tarefa mais importante de hoje?">
+
+        <div class="card-grid" style="margin:12px 0;gap:10px">
+          <div>
+            <label class="field-label" for="foco_horario">Horário:</label>
+            <input type="time" id="foco_horario" class="persist">
+          </div>
+          <div>
+            <label class="field-label" for="foco_duracao">Duração:</label>
+            <input type="text" id="foco_duracao" class="persist" placeholder="Ex: 90 min">
+          </div>
+        </div>
+        <label class="field-label" for="foco_dias">Dias da Semana:</label>
+        <input type="text" id="foco_dias" class="persist" placeholder="Ex: Seg a Sex">
+
+        <div class="callout" style="margin-top:14px;font-size:13px">
+          <strong>Técnicas rápidas:</strong> <strong>To-Do List</strong> (+ clareza, + tarefas, + prioridade) • <strong>Big Win</strong> (grande conquista no início do dia) • <strong>Pomodoro</strong> (ciclos de foco + pausa).
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧱 Base Biológica (1º Nível) &amp; Timer Pomodoro</h3>
+        <div class="checklist" id="baseChecklist">
+          <label class="check-item"><input type="checkbox" class="persist-check" id="bio_sono"><span><strong>Sono</strong> adequado e reparador</span></label>
+          <label class="check-item"><input type="checkbox" class="persist-check" id="bio_luz"><span><strong>Luz</strong> natural / ambiente adequado</span></label>
+          <label class="check-item"><input type="checkbox" class="persist-check" id="bio_alimentacao"><span><strong>Alimentação</strong> alinhada</span></label>
+          <label class="check-item"><input type="checkbox" class="persist-check" id="bio_exercicio"><span><strong>Exercício Físico</strong> (o que gosta, horário que pode, lugar + perto)</span></label>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetBioBtn" style="margin-top:8px">↺ Resetar Checklist Diário</button>
+        </div>
+
+        <div class="pomo-box">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8" id="pomoLabel">Modo Foco (25 min)</div>
+          <div class="pomo-time" id="pomoDisplay">25:00</div>
+          <div class="pomo-controls">
+            <button type="button" class="btn btn-sm" id="pomoStart">▶ Iniciar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pomoPause">⏸ Pausar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pomoReset">↺ Resetar</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="pomoSwitch">☕ 25 / 5</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="revisao" class="card" style="margin-top:20px">
+      <h3>🔍 4. Revisão Semanal de Domingo</h3>
+      <div class="callout green" style="margin:10px 0 14px">
+        💡 <strong>Pense com papel e caneta na mão</strong> • Reserve <strong>30 minutos no domingo</strong> para olhar e organizar a agenda da semana.
+      </div>
+
+      <div class="card-grid">
+        <div>
+          <label class="field-label" for="rev_fiz">1. Fiz o que disse que faria?</label>
+          <textarea id="rev_fiz" class="persist auto-grow-lg" placeholder="Avalie com sinceridade..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="rev_func">2. O que funcionou e o que não funcionou?</label>
+          <textarea id="rev_func" class="persist auto-grow-lg" placeholder="Padrões positivos e gargalos..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="rev_aprox">3. O que eu fiz essa semana que me aproximou da meta?</label>
+          <textarea id="rev_aprox" class="persist auto-grow-lg" placeholder="Vitórias e avanços..."></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="rev_ajustar">4. O que preciso ajustar para a próxima semana?</label>
+          <textarea id="rev_ajustar" class="persist auto-grow-lg" placeholder="Ajustes de rota antes de repetir..."></textarea>
+        </div>
+      </div>
+
+      <label class="field-label" for="rev_acordos">5. Quais são os acordos, agendas e projetos da próxima semana?</label>
+      <textarea id="rev_acordos" class="persist auto-grow-lg" placeholder="Compromissos, entregas e blocos fixos..."></textarea>
+
+      <label class="field-label" for="rev_mindset" style="color:#2563eb">🧠 Pergunta Emocional de Autoconhecimento (Mindset): Onde entrei no piloto automático, travei por perfeccionismo ou fugi do tédio esta semana?</label>
+      <textarea id="rev_mindset" class="persist auto-grow-lg" placeholder="Reflita sem julgamento e com autoperdão..."></textarea>
+
+      <label class="check-item" style="margin-top:10px;background:#ecfdf5;border:1px solid rgba(12,195,94,0.28)">
+        <input type="checkbox" class="persist-check" id="rev_concluida">
+        <span><strong>Revisão semanal de domingo concluída!</strong></span>
+      </label>
+    </div>
+  </section>
+
+  <!-- ==================== CAMADA 3 (NOVA): HÁBITOS ==================== -->
+  <section class="view" id="view-camada3">
+    <div class="section-header">
+      <h2>🌱 Camada 3: Hábitos</h2>
+    </div>
+
+    <div class="habits-toolbar">
+      <select id="habitMonthSelect" class="habits-month-select" aria-label="Selecionar mês">
+        <option value="0">Janeiro 2027</option>
+        <option value="1">Fevereiro 2027</option>
+        <option value="2">Março 2027</option>
+        <option value="3">Abril 2027</option>
+        <option value="4">Maio 2027</option>
+        <option value="5">Junho 2027</option>
+        <option value="6">Julho 2027</option>
+        <option value="7">Agosto 2027</option>
+        <option value="8">Setembro 2027</option>
+        <option value="9">Outubro 2027</option>
+        <option value="10">Novembro 2027</option>
+        <option value="11">Dezembro 2027</option>
+      </select>
+      <button type="button" class="btn" id="addHabitBtn">
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo Hábito
+      </button>
+    </div>
+
+    <div class="habits-card-wrap" id="habitsCardWrap">
+      <button type="button" class="habits-pencil-btn" id="habitsEditToggle" title="Editar hábitos" aria-label="Editar hábitos">
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <div class="habits-scroll">
+        <div class="habits-grid" id="habitsGrid"></div>
+      </div>
+    </div>
+
+    <div class="habits-bottom-3col">
+      <div class="habits-trophy-card" id="habitsTrophyCard"></div>
+
+      <div class="habits-chart-card-clean" id="habitsChartCard">
+        <div class="habits-chart-scroll">
+          <div id="habitsChartContainer" style="flex:1;display:flex;align-items:stretch"></div>
+        </div>
+        <div class="habits-chart-legend">
+          <span class="habits-chart-dot"></span>
+          <span>Quantidade de Hábitos feitos no dia</span>
+        </div>
+      </div>
+
+      <div class="habits-insights-card" id="habitsInsightsCard">
+        <div id="insightsContent"></div>
+      </div>
+    </div>
+    <div class="habits-chart-tooltip" id="habitsChartTooltip"></div>
+  </section>
+
+  <!-- ==================== CAMADA 4: CADERNOS ==================== -->
+  <section class="view" id="view-camada4">
+    <div class="section-header">
+      <h2>📚 Camada 4: Gestão de Conhecimento (Cadernos)</h2>
+    </div>
+
+    <p style="margin-bottom:10px">Organize seus temas em <strong>cadernos</strong>, adicione abas e cards personalizados. Passe o mouse sobre um caderno para editar ou arrastar e reordenar.</p>
+
+    <div class="kb-toolbar">
+      <div class="kb-search-wrap">
+        <span class="kb-search-icon">
+          <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+        </span>
+        <input type="text" id="kbSearchInput" class="kb-search-input" placeholder="Pesquisar nos cadernos automaticamente...">
+      </div>
+      <button type="button" class="btn" id="kbAddBlockBtn">
+        <svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo
+      </button>
+    </div>
+
+    <div id="kbContainer"></div>
+  </section>
+
+  <footer>Plano de Evolução Pessoal para 2027 • 100% autocontido com persistência local</footer>
+</main>
+
+<!-- ==================== MODAL SOS ==================== -->
+<div class="modal-overlay" id="sosModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🔴 SOS / Travou Agora?</h3>
+      <button type="button" class="modal-close" id="closeSosBtn" aria-label="Fechar">
+        <svg class="icon-svg lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:14px">Protocolos de emergência imediatos para <strong>quebrar a inércia e procrastinação</strong> em minutos:</p>
+      <div class="callout red"><span class="sos-topic">Procrastinação</span><strong>1. 1, 2, 3 JÁ!</strong><br>Não ameace fazer sem agir. Conte "1, 2, 3, já!", levante e execute na hora.</div>
+      <div class="callout amber"><span class="sos-topic">Regulação Emocional</span><strong>2. Dessensibilização Sistemática (5 min sem escapar)</strong><br>Fique 5 minutos parado na frente da tarefa, sem pegar o celular, até o "alarme falso" do cérebro desarmar.</div>
+      <div class="callout"><span class="sos-topic">Quebra de Inércia</span><strong>3. Ativação Corporal (Técnica Sherlock Holmes)</strong><br>Ande de um lado para o outro sem celular (10 passos para lá, 10 para cá) com a tarefa já aberta, e sente direto para começar.</div>
+      <div class="callout green"><span class="sos-topic">Base Biológica</span><strong>4. Checar Base Biológica (1º Nível)</strong><br><strong>Sono</strong> • <strong>Exposição à Luz</strong> • <strong>Alimentação</strong>.</div>
+      <div class="callout"><span class="sos-topic">Foco &amp; Prioridade</span><strong>5. Filtro 80/20 + Energia</strong><br>Qual é o único passo de 20% que gera 80% do resultado agora?</div>
+      <div class="callout green"><span class="sos-topic">Mindset &amp; Retomada</span><strong>6. Autoperdão (Sair do 8 ou 80)</strong><br>Se falhou hoje, perdoe-se e retome com uma carga menor.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BOTÃO FLUTUANTE VOLTAR AO TOPO ==================== -->
+<button type="button" class="back-to-top" id="backToTopBtn" aria-label="Voltar ao topo" title="Voltar ao topo">
+  <svg class="icon-svg lg" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+</button>
+
+<!-- ==================== TOAST ==================== -->
+<div class="toast" id="toast">💾 Salvo automaticamente</div>
+
+<script>
+(function(){
+  const STORAGE_PREFIX = 'evolucao2027_';
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg = '💾 Salvo automaticamente') {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+  function save(key, val) {
+    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(val));
+    showToast();
+  }
+  function load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { return fallback; }
+  }
+  function uid(prefix = 'id') {
+    return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
+  }
+
+  const ICONS = {
+    pencil: `<svg class="icon-svg xs" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    check: `<svg class="icon-svg xs" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`,
+    trash: `<svg class="icon-svg xs" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
+    repeat: `<svg class="icon-svg xs" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>`,
+    grip: `<svg class="icon-svg xs" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>`,
+    chevron: `<svg class="icon-svg" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`,
+    plus: `<svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    list: `<svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg>`,
+    hr: `<svg class="icon-svg sm" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/></svg>`
+  };
+
+  function autoGrowTextarea(el) {
+    el.style.height = 'auto';
+    const minH = el.classList.contains('auto-grow-lg') ? 76 : 42;
+    el.style.height = Math.max(minH, el.scrollHeight) + 'px';
+  }
+
+  function syncToolbarActiveStates(toolbarEl) {
+    if (!toolbarEl) return;
+    toolbarEl.querySelectorAll('.rt-btn[data-cmd]').forEach(btn => {
+      const cmd = btn.dataset.cmd;
+      if (['bold','italic','insertUnorderedList'].includes(cmd)) {
+        try { btn.classList.toggle('active', document.queryCommandState(cmd)); }
+        catch { btn.classList.remove('active'); }
+      }
+    });
+  }
+
+  /* ---------- NAVEGAÇÃO SPA ---------- */
+  const views = document.querySelectorAll('.view');
+  const navTriggers = document.querySelectorAll('[data-view]');
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+
+  function updateBackToTopVisibility() {
+    const activeView = document.querySelector('.view.active');
+    if (!activeView || activeView.id === 'view-home') { backToTopBtn.classList.remove('show'); return; }
+    const subnav = activeView.querySelector('.subnav');
+    if (subnav) backToTopBtn.classList.toggle('show', subnav.getBoundingClientRect().bottom < 64);
+    else backToTopBtn.classList.toggle('show', window.scrollY > 180);
+  }
+
+  function setActiveView(viewName, shouldSave = true, preserveScroll = false) {
+    if (!document.getElementById('view-' + viewName)) viewName = 'home';
+    views.forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
+    navTriggers.forEach(btn => {
+      if (btn.classList.contains('nav-link')) btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    document.body.classList.toggle('is-home', viewName === 'home');
+    mobileMenu.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    if (!preserveScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      localStorage.setItem(STORAGE_PREFIX + 'scroll_y', JSON.stringify(0));
+    }
+    if (shouldSave) localStorage.setItem(STORAGE_PREFIX + 'active_view', JSON.stringify(viewName));
+    updateBackToTopVisibility();
+    if (viewName === 'camada2') {
+      document.querySelectorAll('#view-camada2 textarea.auto-grow, #view-camada2 textarea.auto-grow-lg').forEach(autoGrowTextarea);
+    }
+    if (viewName === 'camada3') {
+      requestAnimationFrame(() => alignHabitsBottomGrid());
+    }
+  }
+
+  navTriggers.forEach(btn => btn.addEventListener('click', () => setActiveView(btn.dataset.view)));
+  hamburgerBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  let scrollSaveTimer = null;
+  window.addEventListener('scroll', () => {
+    updateBackToTopVisibility();
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      localStorage.setItem(STORAGE_PREFIX + 'scroll_y', JSON.stringify(window.scrollY));
+    }, 120);
+  }, { passive: true });
+
+  /* ---------- MODAL SOS ---------- */
+  const sosModal = document.getElementById('sosModal');
+  document.getElementById('openSosBtn').addEventListener('click', () => sosModal.classList.add('open'));
+  document.getElementById('closeSosBtn').addEventListener('click', () => sosModal.classList.remove('open'));
+  sosModal.addEventListener('click', (e) => { if (e.target === sosModal) sosModal.classList.remove('open'); });
+
+  /* ---------- CAMADA 1: CARDS DE PROPÓSITO ---------- */
+  const defaultVisionCards = [
+    { id: 'v1', title: '🎯 O que eu exatamente quero para 2027?', html: '<p>EU QUERO PARAR DE SENTIR CULPA POR PROCRASTINAR, TER UMA ROTINA COM HÁBITOS, EVOLUIR TECNICAMENTE, EVOLUIR NO INGLÊS E PERFORMAR MAIS CONSISTENTE NO TRABALHO / FACULDADE.</p>' },
+    { id: 'v2', title: '🔥 Por que isso é importante para mim?', html: '<p>PORQUE ISSO É O QUE VAI ME LEVAR LONGE, SEM ISSO EU FICAREI ESTAGNADO, SEM LIBERDADE, CLAREZA, INSATISFAÇÃO + MEDO, CULPA. QUERO SER ALGUÉM QUE CAMINHA COM CORAGEM E QUE SENTIRÁ ORGULHO DE SI MESMO NO FUTURO POR TER CONSTRUÍDO UM CAPITAL INTELECTUAL / CARREIRA, INDEPENDÊNCIA FINANCEIRA, AUTO-CONHECIMENTO, FAMÍLIA E FÉ.</p>' },
+    { id: 'v3', title: '🏁 Onde quero estar em Dezembro de 2027?', html: '<ul><li>Quero estar efetivado, trabalhando na <strong>Avanade</strong></li><li>Rumo ao <strong>4º ano de curso</strong></li><li>Evoluir meu nível de <strong>inglês</strong></li><li>Aumentar minha capacitação profissional (<strong>AI &amp; Agentic Engineering</strong>)</li><li>Mais organizado (<strong>rotina estruturada</strong>)</li><li>Satisfeito por ter alcançado minhas metas</li><li>Olhando para o céu com gratidão pela proteção de <strong>Deus</strong>.</li></ul>' }
+  ];
+  let visionCards = load('vision_cards', defaultVisionCards);
+  let editingVisionId = null;
+
+  function renderVisionCards() {
+    const container = document.getElementById('proposito');
+    container.innerHTML = '';
+    visionCards.forEach(card => {
+      const el = document.createElement('div');
+      el.className = 'card';
+      if (editingVisionId === card.id) {
+        el.innerHTML = `
+          <h3>${card.title}</h3>
+          <div class="rt-wrapper">
+            <div class="rt-toolbar">
+              <button type="button" class="rt-btn" data-cmd="bold" title="Negrito"><strong>B</strong></button>
+              <button type="button" class="rt-btn" data-cmd="italic" title="Itálico"><em>I</em></button>
+              <span class="rt-sep"></span>
+              <button type="button" class="rt-btn" data-cmd="insertUnorderedList" title="Lista">${ICONS.list}</button>
+              <button type="button" class="rt-btn" data-cmd="insertHorizontalRule" title="Linha divisória">${ICONS.hr}</button>
+            </div>
+            <div class="rt-editor" contenteditable="true" id="editor_${card.id}">${card.html}</div>
+            <div class="rt-actions">
+              <button type="button" class="btn btn-sm" data-save="${card.id}">Salvar</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-cancel="${card.id}">Cancelar</button>
+            </div>
+          </div>
+        `;
+        const toolbar = el.querySelector('.rt-toolbar');
+        const editor = el.querySelector('.rt-editor');
+        el.querySelectorAll('.rt-btn').forEach(b => {
+          b.addEventListener('mousedown', (e) => {
+            e.preventDefault(); editor.focus(); document.execCommand(b.dataset.cmd, false, null); syncToolbarActiveStates(toolbar);
+          });
+        });
+        el.querySelector(`[data-save="${card.id}"]`).addEventListener('click', () => {
+          card.html = editor.innerHTML; save('vision_cards', visionCards); editingVisionId = null; renderVisionCards();
+        });
+        el.querySelector(`[data-cancel="${card.id}"]`).addEventListener('click', () => { editingVisionId = null; renderVisionCards(); });
+      } else {
+        el.innerHTML = `<button type="button" class="card-action-btn" title="Editar texto">${ICONS.pencil}</button><h3>${card.title}</h3><div class="editable-content">${card.html}</div>`;
+        el.querySelector('.card-action-btn').addEventListener('click', () => { editingVisionId = card.id; renderVisionCards(); });
+      }
+      container.appendChild(el);
+    });
+  }
+  renderVisionCards();
+
+  /* ---------- CAMADA 1: ÁREAS PRIORITÁRIAS ---------- */
+  const defaultAreas = ['💪 Saúde','👨‍👩‍👧 Família','💼 Negócios','🚀 Estudos & Carreira','🧠 Desenvolvimento Pessoal','🙏 Fé','💵 Financeiro'];
+  let areasList = load('areas_list', defaultAreas);
+  let selectedPriorityArea = load('area_prioritaria', '🚀 Estudos & Carreira');
+  if (!areasList.includes(selectedPriorityArea) && areasList.length) selectedPriorityArea = areasList[0];
+  let areaActionMode = null;
+
+  const areaSelector = document.getElementById('areaSelector');
+  const areaStatus = document.getElementById('areaStatus');
+  const areaModeBanner = document.getElementById('areaModeBanner');
+  const execAreaSelect = document.getElementById('execAreaSelect');
+
+  function renderAreasAndDropdown() {
+    areaSelector.innerHTML = '';
+    if (areaModeBanner) {
+      if (areaActionMode === 'edit') { areaModeBanner.style.display = 'block'; areaModeBanner.textContent = '✏️ Modo Editar Área ativo: clique no lapisinho de qualquer área para renomear.'; }
+      else if (areaActionMode === 'delete') { areaModeBanner.style.display = 'block'; areaModeBanner.textContent = '🗑️ Modo Excluir Área ativo: clique no × de qualquer área para excluir.'; }
+      else { areaModeBanner.style.display = 'none'; areaModeBanner.textContent = ''; }
+    }
+    areasList.forEach((area, idx) => {
+      const pill = document.createElement('div');
+      pill.className = 'area-pill' + (area === selectedPriorityArea ? ' active' : '');
+      let extraBtn = '';
+      if (areaActionMode === 'edit') extraBtn = `<button type="button" class="area-pill-close" title="Renomear área">${ICONS.pencil}</button>`;
+      else if (areaActionMode === 'delete') extraBtn = `<button type="button" class="area-pill-close" title="Excluir área">×</button>`;
+      pill.innerHTML = `<span>${area}</span>${extraBtn}`;
+      pill.addEventListener('click', (e) => {
+        if (e.target.closest('.area-pill-close') || areaActionMode) return;
+        selectedPriorityArea = area; save('area_prioritaria', selectedPriorityArea); renderAreasAndDropdown();
+      });
+      const actionBtn = pill.querySelector('.area-pill-close');
+      if (actionBtn) {
+        actionBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (areaActionMode === 'edit') {
+            const next = prompt(`Editar nome da área "${area}":`, area);
+            if (next && next.trim() && next.trim() !== area) {
+              areasList[idx] = next.trim();
+              if (selectedPriorityArea === area) { selectedPriorityArea = next.trim(); save('area_prioritaria', selectedPriorityArea); }
+              save('areas_list', areasList); renderAreasAndDropdown(); renderTriPanel();
+            }
+          } else if (areaActionMode === 'delete' && areasList.length > 1 && confirm(`Excluir a área "${area}"?`)) {
+            areasList = areasList.filter(a => a !== area);
+            if (selectedPriorityArea === area) { selectedPriorityArea = areasList[0]; save('area_prioritaria', selectedPriorityArea); }
+            save('areas_list', areasList); renderAreasAndDropdown(); renderTriPanel();
+          }
+        });
+      }
+      areaSelector.appendChild(pill);
+    });
+    areaStatus.textContent = selectedPriorityArea ? `Prioridade atual definida: ${selectedPriorityArea}` : '';
+    const prevExec = execAreaSelect.value;
+    execAreaSelect.innerHTML = areasList.map(a => `<option value="${a.replace(/"/g,'&quot;')}">${a}</option>`).join('');
+    execAreaSelect.value = areasList.includes(prevExec) ? prevExec : selectedPriorityArea;
+  }
+
+  const areaMenuBtn = document.getElementById('areaMenuBtn');
+  const areaFloatingMenu = document.getElementById('areaFloatingMenu');
+  areaMenuBtn.addEventListener('click', (e) => { e.stopPropagation(); areaFloatingMenu.classList.toggle('open'); });
+  document.addEventListener('click', (e) => { if (!areaFloatingMenu.contains(e.target) && e.target !== areaMenuBtn) areaFloatingMenu.classList.remove('open'); });
+  document.getElementById('menuAddArea').addEventListener('click', () => {
+    areaFloatingMenu.classList.remove('open');
+    const name = prompt('Nome da nova área:');
+    if (name && name.trim() && !areasList.includes(name.trim())) { areasList.push(name.trim()); save('areas_list', areasList); renderAreasAndDropdown(); }
+  });
+  document.getElementById('menuEditArea').addEventListener('click', () => { areaFloatingMenu.classList.remove('open'); areaActionMode = 'edit'; renderAreasAndDropdown(); });
+  document.getElementById('menuDeleteArea').addEventListener('click', () => { areaFloatingMenu.classList.remove('open'); areaActionMode = 'delete'; renderAreasAndDropdown(); });
+  document.getElementById('menuExitAreaMode').addEventListener('click', () => { areaFloatingMenu.classList.remove('open'); areaActionMode = null; renderAreasAndDropdown(); });
+
+  /* ---------- CAMADA 2: SMART & TRIMESTRES ---------- */
+  const smartAccordion = document.getElementById('smartAccordion');
+  const smartToggleBtn = document.getElementById('smartToggleBtn');
+  smartToggleBtn.addEventListener('click', () => {
+    const isClosed = smartAccordion.classList.toggle('closed');
+    smartToggleBtn.setAttribute('aria-expanded', String(!isClosed));
+  });
+
+  const triLabels = { t1: 'Trimestre 1 (Jan–Mar)', t2: 'Trimestre 2 (Abr–Jun)', t3: 'Trimestre 3 (Jul–Set)', t4: 'Trimestre 4 (Out–Dez)', y2027: 'Visão 2027' };
+  let activeTri = 't1';
+  const triPanelContent = document.getElementById('triPanelContent');
+
+  function renderTriPanel() {
+    const area = execAreaSelect.value || areasList[0];
+    const storageKey = `tri_${activeTri}_${area}`;
+    const data = load(storageKey, { m1:'', m2:'', m3:'', c1:false, c2:false, c3:false, a1:'', a2:'', a3:'', ac1:false, ac2:false, ac3:false });
+    triPanelContent.innerHTML = `
+      <div class="card-grid" style="margin:8px 0 0">
+        <div>
+          <h4 style="margin-top:0">🎯 Metas SMART — ${triLabels[activeTri]}</h4>
+          ${[1,2,3].map(n => `<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px"><input type="checkbox" style="margin-top:11px" id="exec_c${n}" ${data['c'+n]?'checked':''}><textarea rows="1" class="auto-grow" id="exec_m${n}" placeholder="Meta SMART ${n}...">${(data['m'+n]||'').replace(/</g,'&lt;')}</textarea></div>`).join('')}
+        </div>
+        <div>
+          <h4 style="margin-top:0">🚀 2 a 3 Ações-Chave</h4>
+          ${[1,2,3].map(n => `<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:10px"><input type="checkbox" style="margin-top:11px" id="exec_ac${n}" ${data['ac'+n]?'checked':''}><textarea rows="1" class="auto-grow" id="exec_a${n}" placeholder="Ação-chave ${n}...">${(data['a'+n]||'').replace(/</g,'&lt;')}</textarea></div>`).join('')}
+        </div>
+      </div>
+    `;
+    const persist = () => save(storageKey, {
+      m1: document.getElementById('exec_m1').value, m2: document.getElementById('exec_m2').value, m3: document.getElementById('exec_m3').value,
+      c1: document.getElementById('exec_c1').checked, c2: document.getElementById('exec_c2').checked, c3: document.getElementById('exec_c3').checked,
+      a1: document.getElementById('exec_a1').value, a2: document.getElementById('exec_a2').value, a3: document.getElementById('exec_a3').value,
+      ac1: document.getElementById('exec_ac1').checked, ac2: document.getElementById('exec_ac2').checked, ac3: document.getElementById('exec_ac3').checked
+    });
+    triPanelContent.querySelectorAll('textarea.auto-grow').forEach(ta => { autoGrowTextarea(ta); ta.addEventListener('input', () => { autoGrowTextarea(ta); persist(); }); });
+    triPanelContent.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.addEventListener('change', persist));
+  }
+  document.querySelectorAll('#triTabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#triTabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active'); activeTri = btn.dataset.tri; renderTriPanel();
+    });
+  });
+  execAreaSelect.addEventListener('change', renderTriPanel);
+  renderAreasAndDropdown();
+  renderTriPanel();
+
+  /* ---------- PERSISTÊNCIA & POMODORO ---------- */
+  document.querySelectorAll('.persist').forEach(el => {
+    const saved = load('field_' + el.id, '');
+    if (saved) el.value = saved;
+    if (el.tagName === 'TEXTAREA' && (el.classList.contains('auto-grow') || el.classList.contains('auto-grow-lg'))) {
+      autoGrowTextarea(el);
+      el.addEventListener('input', () => { autoGrowTextarea(el); save('field_' + el.id, el.value); });
+    } else {
+      el.addEventListener('input', () => save('field_' + el.id, el.value));
+    }
+  });
+  document.querySelectorAll('.persist-check').forEach(el => {
+    const saved = load('check_' + el.id, false);
+    el.checked = !!saved;
+    el.closest('.check-item')?.classList.toggle('checked', el.checked);
+    el.addEventListener('change', () => { save('check_' + el.id, el.checked); el.closest('.check-item')?.classList.toggle('checked', el.checked); });
+  });
+  document.getElementById('resetBioBtn').addEventListener('click', () => {
+    ['bio_sono','bio_luz','bio_alimentacao','bio_exercicio'].forEach(id => {
+      const el = document.getElementById(id); el.checked = false; el.closest('.check-item')?.classList.remove('checked');
+      localStorage.setItem(STORAGE_PREFIX + 'check_' + id, JSON.stringify(false));
+    });
+    showToast('↺ Checklist diário resetado');
+  });
+
+  let pomoMode = 'focus', pomoSeconds = 25 * 60, pomoInterval = null;
+  const pomoDisplay = document.getElementById('pomoDisplay'), pomoLabel = document.getElementById('pomoLabel');
+  function renderPomo() { pomoDisplay.textContent = `${String(Math.floor(pomoSeconds/60)).padStart(2,'0')}:${String(pomoSeconds%60).padStart(2,'0')}`; }
+  document.getElementById('pomoStart').addEventListener('click', () => { if (!pomoInterval) pomoInterval = setInterval(() => { if (pomoSeconds > 0) { pomoSeconds--; renderPomo(); } else { clearInterval(pomoInterval); pomoInterval = null; } }, 1000); });
+  document.getElementById('pomoPause').addEventListener('click', () => { clearInterval(pomoInterval); pomoInterval = null; });
+  document.getElementById('pomoReset').addEventListener('click', () => { clearInterval(pomoInterval); pomoInterval = null; pomoSeconds = (pomoMode==='focus'?25:5)*60; renderPomo(); });
+  document.getElementById('pomoSwitch').addEventListener('click', () => { clearInterval(pomoInterval); pomoInterval = null; pomoMode = pomoMode==='focus'?'break':'focus'; pomoSeconds = (pomoMode==='focus'?25:5)*60; pomoLabel.textContent = pomoMode==='focus'?'Modo Foco (25 min)':'Pausa Curta (5 min)'; renderPomo(); });
+
+  /* ---------- CAMADA 3: HÁBITOS ---------- */
+  const YEAR = 2027;
+  const WEEKDAYS_SHORT = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+  const WEEKDAYS_FULL = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  const defaultHabits = [
+    { id: 'h1', name: 'Leitura', weeklyQty: 3, goal: 15 },
+    { id: 'h2', name: 'Academia', weeklyQty: 4, goal: 16 },
+    { id: 'h3', name: 'Dormir 7h', weeklyQty: 7, goal: 22 },
+    { id: 'h4', name: 'Estudar Inglês', weeklyQty: 5, goal: 20 }
+  ];
+
+  let habits = load('habits_list', defaultHabits).map(h => ({ ...h, weeklyQty: Number(h.weeklyQty) || 3 }));
+  // Metas isoladas por mês (sem recorrência automática ao editar)
+  let habitsGoalsByMonth = load('habits_goals_by_month', {});
+  let habitsChecks = load('habits_checks', {});
+  let currentHabitMonth = 0;
+  let monthSelectedByUser = false;
+  let habitsEditMode = false;
+
+  const habitMonthSelect = document.getElementById('habitMonthSelect');
+  const habitsCardWrap = document.getElementById('habitsCardWrap');
+  const habitsEditToggle = document.getElementById('habitsEditToggle');
+  const habitsGrid = document.getElementById('habitsGrid');
+  const habitsChartContainer = document.getElementById('habitsChartContainer');
+  const habitsChartTooltip = document.getElementById('habitsChartTooltip');
+  const habitsTrophyCard = document.getElementById('habitsTrophyCard');
+  const insightsContent = document.getElementById('insightsContent');
+
+  function getDaysInMonth(year, monthIdx) { return new Date(year, monthIdx + 1, 0).getDate(); }
+  function getMonthKey(monthIdx) { return `${YEAR}-${monthIdx}`; }
+  function getHabitGoalForMonth(habit, monthIdx) {
+    const mk = getMonthKey(monthIdx);
+    const val = habitsGoalsByMonth[mk]?.[habit.id];
+    return Math.max(1, Number(val !== undefined ? val : habit.goal) || 1);
+  }
+  function isMonthEnded(year, monthIdx) { return new Date() > new Date(year, monthIdx + 1, 0, 23, 59, 59); }
+  function getTodayDayInCurrentMonth() { const now = new Date(); return (now.getFullYear() === YEAR && now.getMonth() === currentHabitMonth) ? now.getDate() : -1; }
+  function donutSvg(pct, color) {
+    const r = 8, c = 2 * Math.PI * r, dash = (Math.max(0, Math.min(100, pct)) / 100) * c;
+    return `<svg width="20" height="20" viewBox="0 0 22 22" style="flex-shrink:0"><circle cx="11" cy="11" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="3.2"/><circle cx="11" cy="11" r="${r}" fill="none" stroke="${color}" stroke-width="3.2" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(-90 11 11)"/></svg>`;
+  }
+  function autoGrowHabitTextarea(el) { el.style.height = 'auto'; el.style.height = Math.max(36, el.scrollHeight) + 'px'; }
+
+  function alignHabitsBottomGrid() {
+    const gridRect = habitsGrid.getBoundingClientRect();
+    const wrapRect = habitsCardWrap.getBoundingClientRect();
+    if (!gridRect.width || !wrapRect.width) return;
+
+    const firstChk = habitsGrid.querySelector('.h-row:not(.h-header) .h-chk');
+    const lastChk = habitsGrid.querySelectorAll('.h-row:not(.h-header) .h-chk');
+    const bottomGrid = document.querySelector('.habits-bottom-3col');
+    const trophyCard = document.getElementById('habitsTrophyCard');
+    const chartCard = document.getElementById('habitsChartCard');
+    const insightsCard = document.getElementById('habitsInsightsCard');
+    if (!firstChk || !lastChk.length || !bottomGrid || !trophyCard || !chartCard || !insightsCard) return;
+    const firstCellRect = firstChk.parentElement.getBoundingClientRect();
+    const lastCellRect = lastChk[lastChk.length - 1].parentElement.getBoundingClientRect();
+    const checkboxSideGap = 14;
+    habitsGrid.style.setProperty('--checkbox-border-left', `${firstCellRect.left - gridRect.left - checkboxSideGap}px`);
+    habitsGrid.style.setProperty('--checkbox-border-right', `${lastCellRect.right - gridRect.left + checkboxSideGap}px`);
+    if (window.innerWidth <= 1100) {
+      const chartScroll = document.querySelector('.habits-chart-scroll');
+      const mobileWidth = Math.max(chartScroll?.clientWidth || 0, lastDaysCount * 28 + 34);
+      habitsChartContainer.style.width = `${mobileWidth}px`;
+      renderHabitsChart(mobileWidth);
+      return;
+    }
+
+    const chartLabelWidth = 26;
+    const leftOffset = Math.max(92, firstCellRect.left - wrapRect.left - chartLabelWidth - 1);
+    const chartWidth = Math.max(240, lastCellRect.right - firstCellRect.left + chartLabelWidth + 2);
+    const rightWidth = Math.max(190, wrapRect.right - lastCellRect.right);
+
+    bottomGrid.style.gridTemplateColumns = `${leftOffset}px ${chartWidth}px ${rightWidth}px`;
+    trophyCard.style.marginRight = '10px';
+    insightsCard.style.marginLeft = '12px';
+    habitsChartContainer.style.width = `${chartWidth - 2}px`;
+
+    // Re-renderiza o SVG com largura exata para alinhar cada ponto ao dia correspondente
+    renderHabitsChart(chartWidth - 2);
+  }
+
+  let lastDayTotals = [];
+  let lastDaysCount = 31;
+
+  function renderHabitsChart(pixelWidth) {
+    const days = lastDaysCount;
+    const dayTotals = lastDayTotals;
+    const maxY = Math.max(1, habits.length);
+    const chartH = 176;
+    const labelW = 26;
+    const svgW = Math.max(300, Math.round(pixelWidth || (days * 28 + labelW)));
+    const padTop = 18, padBot = 24, padX = labelW;
+    const plotH = chartH - padTop - padBot;
+    const plotW = svgW - padX;
+
+    let lastFilledIdx = -1;
+    for (let i = days - 1; i >= 0; i--) { if (dayTotals[i] > 0) { lastFilledIdx = i; break; } }
+    // A grade permanece fixa até o centro do último dia; apenas a série acompanha o progresso.
+    const gridEndX = padX + ((days - 0.5) / days) * plotW;
+
+    let gridLines = '';
+    for (let g = 0; g <= maxY; g++) {
+      const y = padTop + plotH - (g / maxY) * plotH;
+      gridLines += `<line x1="${padX}" y1="${y.toFixed(1)}" x2="${gridEndX.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.26)" stroke-width="1"/>`;
+      gridLines += `<text x="${(padX - 5).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="600" fill="#64748b">${g}</text>`;
+    }
+
+    const xLabels = Array.from({ length: days }, (_, i) => {
+      const d = i + 1;
+      const x = padX + ((i + 0.5) / days) * plotW;
+      return `<text x="${x.toFixed(1)}" y="${chartH - 5}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">${d}</text>`;
+    }).join('');
+
+    let chartSeries = '';
+    if (lastFilledIdx >= 0) {
+      const pts = [];
+      for (let i = 0; i <= lastFilledIdx; i++) {
+        const val = dayTotals[i];
+        const x = padX + ((i + 0.5) / days) * plotW;
+        const y = padTop + plotH - (val / maxY) * plotH;
+        pts.push({ x, y, val, day: i + 1 });
+      }
+      const baseY = padTop + plotH;
+      const areaCoords = [
+        `${pts[0].x.toFixed(1)},${baseY}`,
+        ...pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
+        `${pts[pts.length - 1].x.toFixed(1)},${baseY}`
+      ].join(' ');
+      const polyline = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const dots = pts.map(p => `<circle class="h-chart-pt" data-day="${p.day}" data-val="${p.val}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#2563eb" stroke="#fff" stroke-width="1.6" style="cursor:pointer"/>`).join('');
+
+      chartSeries = `
+        <polygon points="${areaCoords}" fill="rgba(37,99,235,0.16)"/>
+        <polyline points="${polyline}" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      `;
+    }
+
+    habitsChartContainer.innerHTML = `<svg viewBox="0 0 ${svgW} ${chartH}" style="width:100%;height:${chartH}px;display:block">${gridLines}${xLabels}${chartSeries}</svg>`;
+
+    habitsChartContainer.querySelectorAll('.h-chart-pt').forEach(dot => {
+      dot.addEventListener('mouseenter', (e) => {
+        habitsChartTooltip.textContent = `Dia ${dot.dataset.day}: ${dot.dataset.val} hábito(s)`;
+        habitsChartTooltip.style.left = `${e.clientX}px`; habitsChartTooltip.style.top = `${e.clientY}px`; habitsChartTooltip.classList.add('show');
+      });
+      dot.addEventListener('mousemove', (e) => { habitsChartTooltip.style.left = `${e.clientX}px`; habitsChartTooltip.style.top = `${e.clientY}px`; });
+      dot.addEventListener('mouseleave', () => habitsChartTooltip.classList.remove('show'));
+    });
+  }
+
+  function renderHabits() {
+    const days = getDaysInMonth(YEAR, currentHabitMonth);
+    const mKey = getMonthKey(currentHabitMonth);
+    if (!habitsChecks[mKey]) habitsChecks[mKey] = {};
+    const monthEnded = isMonthEnded(YEAR, currentHabitMonth);
+    const todayDay = getTodayDayInCurrentMonth();
+
+    habitMonthSelect.classList.toggle('has-selection', monthSelectedByUser);
+    habitsCardWrap.classList.toggle('editing', habitsEditMode);
+    habitsEditToggle.classList.toggle('active', habitsEditMode);
+    habitsEditToggle.innerHTML = habitsEditMode ? `<span style="color:#2563eb;display:inline-flex">${ICONS.check}</span>` : ICONS.pencil;
+    habitsEditToggle.title = habitsEditMode ? 'Salvar edição de hábitos' : 'Editar hábitos';
+
+    habitsGrid.style.minWidth = '0';
+    habitsGrid.style.gridTemplateColumns = habitsEditMode
+      ? `142px 32px 8px repeat(${days}, minmax(15px, 1fr)) 14px 120px 72px`
+      : `142px 32px 8px repeat(${days}, minmax(15px, 1fr)) 14px 60px 74px 58px`;
+
+    const dayTotals = new Array(days).fill(0);
+    const weekdayTotals = [0,0,0,0,0,0,0];
+    let monthTrophies = 0;
+
+    let html = `<div class="h-row h-header"><div class="h-cell h-name-cell">Hábitos</div><div class="h-cell h-qtd-cell">Qtd</div><div class="h-cell" aria-hidden="true"></div>`;
+    for (let d = 1; d <= days; d++) {
+      const dow = new Date(YEAR, currentHabitMonth, d).getDay();
+      html += `<div class="h-cell h-day-head ${d === todayDay ? 'is-today' : ''}"><span class="h-day-wk">${WEEKDAYS_SHORT[dow]}</span><span class="h-day-num">${d}</span></div>`;
+    }
+    html += `<div class="h-cell" aria-hidden="true"></div>`;
+    html += `<div class="h-cell h-total-cell">Total</div>`;
+    if (!habitsEditMode) html += `<div class="h-cell h-prog-cell">Progresso</div>`;
+    html += `<div class="h-cell">${habitsEditMode ? 'Ação' : 'Status'}</div></div>`;
+
+    habits.forEach((habit) => {
+      const hMap = habitsChecks[mKey][habit.id] || {};
+      let done = 0;
+      for (let d = 1; d <= days; d++) {
+        if (hMap[d]) { done++; dayTotals[d - 1]++; weekdayTotals[new Date(YEAR, currentHabitMonth, d).getDay()]++; }
+      }
+      const goal = getHabitGoalForMonth(habit, currentHabitMonth);
+      const pct = Math.min(100, Math.round((done / goal) * 100));
+      const isMet = done >= goal;
+      if (isMet) monthTrophies++;
+
+      let statusEmoji = '⚔️', statusTitle = 'Em andamento', ringColor = '#cbd5e1';
+      if (done > 0 && isMet) { statusEmoji = '🏆'; statusTitle = 'Meta atingida'; ringColor = '#0cc35e'; }
+      else if (done > 0 && monthEnded) { statusEmoji = '📝'; statusTitle = 'Revisar para melhorar'; ringColor = '#2563eb'; }
+      else if (done > 0) { ringColor = '#2563eb'; }
+
+      html += `<div class="h-row" data-hid="${habit.id}">`;
+      if (habitsEditMode) {
+        html += `<div class="h-cell h-name-cell"><textarea rows="1" class="h-name-textarea" data-edit-name="${habit.id}">${habit.name.replace(/</g,'&lt;')}</textarea></div>`;
+        html += `<div class="h-cell h-qtd-cell"><input type="number" min="1" max="7" class="h-goal-input" data-edit-qty="${habit.id}" value="${habit.weeklyQty || 3}"></div>`;
+      } else {
+        html += `<div class="h-cell h-name-cell">${habit.name}</div>`;
+        html += `<div class="h-cell h-qtd-cell">${habit.weeklyQty || 3}x</div>`;
+      }
+
+      html += `<div class="h-cell" aria-hidden="true"></div>`;
+      for (let d = 1; d <= days; d++) {
+        html += `<div class="h-cell"><input type="checkbox" class="h-chk" data-hid="${habit.id}" data-day="${d}" ${hMap[d] ? 'checked' : ''}></div>`;
+      }
+
+      html += `<div class="h-cell" aria-hidden="true"></div>`;
+      if (habitsEditMode) {
+        html += `<div class="h-cell h-total-cell"><div class="h-goal-wrap"><span>${done}/</span><input type="number" min="1" max="${days}" class="h-goal-input" data-edit-goal="${habit.id}" value="${goal}" title="Meta apenas deste mês"><button type="button" class="h-repeat-btn" data-repeat-goal="${habit.id}" title="Aplicar meta nos meses seguintes">${ICONS.repeat}</button></div></div>`;
+      } else {
+        html += `<div class="h-cell h-total-cell">${done} / ${goal}</div>`;
+      }
+
+      if (!habitsEditMode) html += `<div class="h-cell h-prog-cell"><span>${pct}%</span>${donutSvg(pct, ringColor)}</div>`;
+      if (habitsEditMode) {
+        html += `<div class="h-cell"><div class="h-edit-actions"><button type="button" class="kb-icon-btn danger" data-del-habit="${habit.id}" title="Excluir hábito">${ICONS.trash}</button></div></div>`;
+      } else {
+        html += `<div class="h-cell"><span class="h-status-emoji" title="${statusTitle}">${statusEmoji}</span></div>`;
+      }
+      html += `</div>`;
+    });
+
+    habitsGrid.innerHTML = html;
+
+    habitsGrid.querySelectorAll('.h-name-textarea').forEach(ta => {
+      autoGrowHabitTextarea(ta);
+      ta.addEventListener('input', () => {
+        autoGrowHabitTextarea(ta);
+        const h = habits.find(x => x.id === ta.dataset.editName);
+        if (h) { h.name = ta.value; save('habits_list', habits); }
+      });
+    });
+
+    habitsGrid.querySelectorAll('.h-chk').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (!habitsChecks[mKey][cb.dataset.hid]) habitsChecks[mKey][cb.dataset.hid] = {};
+        habitsChecks[mKey][cb.dataset.hid][cb.dataset.day] = cb.checked;
+        save('habits_checks', habitsChecks);
+        renderHabits();
+      });
+    });
+
+    habitsGrid.querySelectorAll('[data-edit-qty]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const h = habits.find(x => x.id === inp.dataset.editQty);
+        if (h) { h.weeklyQty = Math.max(1, Math.min(7, Number(inp.value) || 1)); save('habits_list', habits); renderHabits(); }
+      });
+    });
+
+    // Meta editada aplica SOMENTE no mês atual
+    habitsGrid.querySelectorAll('[data-edit-goal]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const hid = inp.dataset.editGoal;
+        const val = Math.max(1, Math.min(days, Number(inp.value) || 1));
+        if (!habitsGoalsByMonth[mKey]) habitsGoalsByMonth[mKey] = {};
+        habitsGoalsByMonth[mKey][hid] = val;
+        save('habits_goals_by_month', habitsGoalsByMonth);
+        renderHabits();
+      });
+    });
+
+    // Recorrência explícita: aplica apenas ao clicar no ícone
+    habitsGrid.querySelectorAll('[data-repeat-goal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const h = habits.find(x => x.id === btn.dataset.repeatGoal);
+        if (!h) return;
+        const currentGoal = getHabitGoalForMonth(h, currentHabitMonth);
+        if (confirm(`Aplicar a meta de ${currentGoal} dias de "${h.name}" nos meses seguintes de 2027?`)) {
+          for (let m = currentHabitMonth; m < 12; m++) {
+            const mk = getMonthKey(m);
+            const mMaxDays = getDaysInMonth(YEAR, m);
+            if (!habitsGoalsByMonth[mk]) habitsGoalsByMonth[mk] = {};
+            habitsGoalsByMonth[mk][h.id] = Math.min(currentGoal, mMaxDays);
+          }
+          save('habits_goals_by_month', habitsGoalsByMonth);
+          showToast(`Meta ${currentGoal} aplicada aos meses seguintes`);
+          renderHabits();
+        }
+      });
+    });
+
+    habitsGrid.querySelectorAll('[data-del-habit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const h = habits.find(x => x.id === btn.dataset.delHabit);
+        if (h && confirm(`Excluir o hábito "${h.name}"?`)) {
+          habits = habits.filter(x => x.id !== h.id);
+          save('habits_list', habits);
+          renderHabits();
+        }
+      });
+    });
+
+    lastDayTotals = dayTotals;
+    lastDaysCount = days;
+
+    let yearTrophies = 0;
+    for (let m = 0; m < 12; m++) {
+      const mDays = getDaysInMonth(YEAR, m), mk = getMonthKey(m), mData = habitsChecks[mk] || {};
+      habits.forEach(h => {
+        let c = 0;
+        for (let d = 1; d <= mDays; d++) if (mData[h.id]?.[d]) c++;
+        if (c >= getHabitGoalForMonth(h, m)) yearTrophies++;
+      });
+    }
+    habitsTrophyCard.innerHTML = `
+      <div><div style="font-size:10.5px;font-weight:800;color:#2563eb;text-transform:uppercase;letter-spacing:.03em">Conquistas do Mês</div><div style="font-size:24px;font-weight:800;color:#0f172a;margin-top:2px">${monthTrophies} 🏆</div></div>
+      <div style="border-top:1px solid rgba(148,163,184,0.22);padding-top:8px"><div style="font-size:10.5px;font-weight:800;color:#0f172a;text-transform:uppercase;letter-spacing:.03em">Total 2027</div><div style="font-size:21px;font-weight:800;color:#0f172a;margin-top:2px">${yearTrophies} 🏆</div></div>
+    `;
+
+    const habitStats = habits.map(h => ({ id: h.id, name: h.name, done: 0, goal: getHabitGoalForMonth(h, currentHabitMonth) }));
+    const mData = habitsChecks[mKey] || {};
+    let anyDone = false;
+    habits.forEach((h, hi) => {
+      for (let d = 1; d <= days; d++) {
+        if (mData[h.id]?.[d]) { anyDone = true; habitStats[hi].done++; }
+      }
+    });
+
+    let bestDayText = '—', worstDayText = '—', bestHabitText = '—', worstHabitText = '—';
+    if (anyDone) {
+      let bIdx = 0, wIdx = 0;
+      for (let i = 1; i < 7; i++) {
+        if (weekdayTotals[i] > weekdayTotals[bIdx]) bIdx = i;
+        if (weekdayTotals[i] < weekdayTotals[wIdx]) wIdx = i;
+      }
+      bestDayText = WEEKDAYS_FULL[bIdx];
+      worstDayText = WEEKDAYS_FULL[wIdx];
+
+      const sorted = [...habitStats].sort((a, b) => (b.done / b.goal) - (a.done / a.goal));
+      bestHabitText = `${sorted[0].name} (Meta: ${sorted[0].goal})`;
+      worstHabitText = `${sorted[sorted.length - 1].name} (Meta: ${sorted[sorted.length - 1].goal})`;
+    }
+
+    insightsContent.innerHTML = `
+      <div class="insight-row"><strong>Dia da semana mais agitado</strong><span>${bestDayText}</span></div>
+      <div class="insight-row"><strong>Dia mais ocioso</strong><span>${worstDayText}</span></div>
+      <div class="insight-row"><strong>Hábito mais disciplinado</strong><span>${bestHabitText}</span></div>
+      <div class="insight-row"><strong>Hábito mais desafiador</strong><span>${worstHabitText}</span></div>
+    `;
+
+    requestAnimationFrame(() => alignHabitsBottomGrid());
+  }
+
+  habitMonthSelect.addEventListener('change', () => { currentHabitMonth = Number(habitMonthSelect.value); monthSelectedByUser = true; renderHabits(); });
+  habitsEditToggle.addEventListener('click', () => { habitsEditMode = !habitsEditMode; renderHabits(); });
+  document.getElementById('addHabitBtn').addEventListener('click', () => {
+    const name = prompt('Nome do novo hábito:');
+    if (name && name.trim()) {
+      const days = getDaysInMonth(YEAR, currentHabitMonth);
+      const weeklyQty = Math.max(1, Math.min(7, Number(prompt('Quantas vezes por semana? (1 a 7)', '3')) || 3));
+      const goal = Math.max(1, Math.min(days, Number(prompt(`Meta mensal (1 a ${days}):`, String(Math.min(15, days)))) || 10));
+      const newHabit = { id: uid('h'), name: name.trim(), weeklyQty, goal };
+      habits.push(newHabit);
+      const mk = getMonthKey(currentHabitMonth);
+      if (!habitsGoalsByMonth[mk]) habitsGoalsByMonth[mk] = {};
+      habitsGoalsByMonth[mk][newHabit.id] = goal;
+      save('habits_list', habits);
+      save('habits_goals_by_month', habitsGoalsByMonth);
+      renderHabits();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (document.getElementById('view-camada3').classList.contains('active')) alignHabitsBottomGrid();
+  });
+  renderHabits();
+
+  /* ---------- CAMADA 4: CADERNOS ---------- */
+  const defaultNotebooks = [
+    { id: 'nb_mindset', title: '🧭 Bloco Base — Mindset, Autoconhecimento e Modelos Mentais', open: false, activeTab: 't_principal', tabs: [{ id: 't_principal', name: 'Principal', cards: [
+      { id: 'c_m1', color: 'blue', html: '<strong>Premissa:</strong> Emoções, crenças e modelos mentais são o motor invisível da execução.' },
+      { id: 'c_m2', color: 'neutral', html: '<strong>💡 Ideias-Chave</strong><ul><li>Princípio de Pareto (80/20).</li><li>Constância no tédio.</li></ul>' }
+    ]}] },
+    { id: 'nb_procrastinacao', title: '🧠 Bloco 1 — Procrastinação', open: false, activeTab: 't_p1', tabs: [{ id: 't_p1', name: 'Principal', cards: [
+      { id: 'c_p1', color: 'red', html: '<strong>PROCRASTINAÇÃO NÃO É PREGUIÇA, É EMOÇÃO.</strong>' }
+    ]}] }
+  ];
+  let notebooks = load('kb_notebooks', defaultNotebooks);
+  let editingBlockId = null, focusedCardId = null, selectNewCardId = null, dragSourceId = null;
+  const kbContainer = document.getElementById('kbContainer'), kbSearchInput = document.getElementById('kbSearchInput');
+
+  function colorToClass(c) { return ['blue','red','amber','green'].includes(c) ? c : 'neutral'; }
+  function notebookMatchesSearch(nb, query) {
+    if (!query) return true;
+    const q = query.toLowerCase();
+    if (nb.title.toLowerCase().includes(q)) return true;
+    const tmp = document.createElement('div');
+    return nb.tabs.some(tab => tab.name.toLowerCase().includes(q) || tab.cards.some(card => { tmp.innerHTML = card.html; return (tmp.textContent || '').toLowerCase().includes(q); }));
+  }
+
+  function renderNotebooks() {
+    const query = kbSearchInput.value.trim();
+    kbContainer.innerHTML = '';
+    const visible = notebooks.filter(nb => notebookMatchesSearch(nb, query));
+    if (!visible.length) { kbContainer.innerHTML = `<div class="callout neutral" style="text-align:center">Nenhum caderno encontrado.</div>`; return; }
+
+    visible.forEach(nb => {
+      const isEditing = editingBlockId === nb.id;
+      const outer = document.createElement('div');
+      outer.className = 'kb-row-outer' + (isEditing ? ' editing' : '');
+      outer.draggable = true;
+
+      outer.addEventListener('dragstart', (e) => { if (isEditing) { e.preventDefault(); return; } dragSourceId = nb.id; outer.classList.add('dragging'); });
+      outer.addEventListener('dragend', () => { outer.classList.remove('dragging'); document.querySelectorAll('.kb-row-outer').forEach(b => b.classList.remove('drag-over')); });
+      outer.addEventListener('dragover', (e) => { if (dragSourceId && dragSourceId !== nb.id) { e.preventDefault(); outer.classList.add('drag-over'); } });
+      outer.addEventListener('dragleave', () => outer.classList.remove('drag-over'));
+      outer.addEventListener('drop', (e) => {
+        e.preventDefault(); outer.classList.remove('drag-over');
+        if (!dragSourceId || dragSourceId === nb.id) return;
+        const fromIdx = notebooks.findIndex(x => x.id === dragSourceId), toIdx = notebooks.findIndex(x => x.id === nb.id);
+        if (fromIdx !== -1 && toIdx !== -1) { const [moved] = notebooks.splice(fromIdx, 1); notebooks.splice(toIdx, 0, moved); save('kb_notebooks', notebooks); renderNotebooks(); }
+        dragSourceId = null;
+      });
+
+      const outerControls = document.createElement('div');
+      outerControls.className = 'kb-outer-controls';
+      outerControls.innerHTML = `
+        <button type="button" class="kb-icon-btn ${isEditing ? 'active' : ''}" data-action="edit">${isEditing ? ICONS.check : ICONS.pencil}</button>
+        <span class="kb-icon-btn kb-drag-handle">${ICONS.grip}</span>
+        ${isEditing ? `<button type="button" class="kb-icon-btn danger" data-action="delete">${ICONS.trash}</button>` : ''}
+      `;
+      outerControls.querySelector('[data-action="edit"]').addEventListener('click', (e) => { e.stopPropagation(); editingBlockId = isEditing ? null : nb.id; focusedCardId = null; if (!isEditing) nb.open = true; renderNotebooks(); });
+      outerControls.querySelector('[data-action="delete"]')?.addEventListener('click', (e) => { e.stopPropagation(); if (confirm(`Excluir "${nb.title}"?`)) { notebooks = notebooks.filter(x => x.id !== nb.id); editingBlockId = null; save('kb_notebooks', notebooks); renderNotebooks(); } });
+      outer.appendChild(outerControls);
+
+      const block = document.createElement('div');
+      block.className = 'kb-block' + (nb.open ? ' open' : '');
+      const headerWrap = document.createElement('div');
+      headerWrap.className = 'kb-header-wrap';
+      const headerBtn = document.createElement('button');
+      headerBtn.type = 'button'; headerBtn.className = 'kb-header';
+      if (isEditing) {
+        headerBtn.innerHTML = `<input type="text" class="kb-title-input" value="${nb.title.replace(/"/g,'&quot;')}">`;
+        const inp = headerBtn.querySelector('input');
+        inp.addEventListener('click', e => e.stopPropagation());
+        inp.addEventListener('input', () => { nb.title = inp.value; save('kb_notebooks', notebooks); });
+      } else {
+        headerBtn.innerHTML = `<span class="kb-title">${nb.title}</span><span class="kb-chevron">${ICONS.chevron}</span>`;
+        headerBtn.addEventListener('click', () => { nb.open = !nb.open; save('kb_notebooks', notebooks); block.classList.toggle('open', nb.open); });
+      }
+      headerWrap.appendChild(headerBtn); block.appendChild(headerWrap);
+
+      const body = document.createElement('div'); body.className = 'kb-body';
+      if (!nb.tabs.length) nb.tabs.push({ id: uid('tab'), name: 'Principal', cards: [] });
+      if (!nb.tabs.some(t => t.id === nb.activeTab)) nb.activeTab = nb.tabs[0].id;
+
+      const subtabsBar = document.createElement('div'); subtabsBar.className = 'kb-subtabs';
+      nb.tabs.forEach(tab => {
+        if (isEditing) {
+          const wrap = document.createElement('div'); wrap.className = 'kb-subtab-edit' + (tab.id === nb.activeTab ? ' active' : '');
+          wrap.innerHTML = `<input type="text" class="kb-subtab-input" value="${tab.name.replace(/"/g,'&quot;')}"><button type="button" class="kb-subtab-del">×</button>`;
+          const inp = wrap.querySelector('input');
+          inp.addEventListener('focus', () => { nb.activeTab = tab.id; save('kb_notebooks', notebooks); });
+          inp.addEventListener('input', () => { tab.name = inp.value; save('kb_notebooks', notebooks); });
+          wrap.querySelector('.kb-subtab-del').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (nb.tabs.length <= 1) return;
+            nb.tabs = nb.tabs.filter(t => t.id !== tab.id);
+            if (nb.activeTab === tab.id) nb.activeTab = nb.tabs[0].id;
+            save('kb_notebooks', notebooks); renderNotebooks();
+          });
+          subtabsBar.appendChild(wrap);
+        } else {
+          const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'kb-subtab' + (tab.id === nb.activeTab ? ' active' : ''); tb.textContent = tab.name;
+          tb.addEventListener('click', () => { nb.activeTab = tab.id; focusedCardId = null; save('kb_notebooks', notebooks); renderNotebooks(); });
+          subtabsBar.appendChild(tb);
+        }
+      });
+      if (isEditing) {
+        const addTabBtn = document.createElement('button'); addTabBtn.type = 'button'; addTabBtn.className = 'kb-subtab-add'; addTabBtn.innerHTML = ICONS.plus;
+        addTabBtn.addEventListener('click', () => { const name = prompt('Nome da nova aba:'); if (name && name.trim()) { const nt = { id: uid('tab'), name: name.trim(), cards: [] }; nb.tabs.push(nt); nb.activeTab = nt.id; save('kb_notebooks', notebooks); renderNotebooks(); } });
+        subtabsBar.appendChild(addTabBtn);
+      }
+      body.appendChild(subtabsBar);
+
+      const currentTab = nb.tabs.find(t => t.id === nb.activeTab);
+      currentTab.cards.forEach(card => {
+        const cardEl = document.createElement('div');
+        const isCardFocused = isEditing && focusedCardId === card.id;
+        cardEl.className = `callout kb-card ${colorToClass(card.color)}` + (isCardFocused ? ' editing-focus' : '');
+        if (isCardFocused) {
+          cardEl.innerHTML = `
+            <div class="kb-card-toolbar">
+              <div style="display:flex;align-items:center;gap:2px">
+                <button type="button" class="rt-btn" data-cmd="bold"><strong>B</strong></button>
+                <button type="button" class="rt-btn" data-cmd="italic"><em>I</em></button>
+                <span class="rt-sep"></span>
+                <button type="button" class="rt-btn" data-cmd="insertUnorderedList">${ICONS.list}</button>
+                <button type="button" class="rt-btn" data-cmd="insertHorizontalRule">${ICONS.hr}</button>
+              </div>
+              <div class="kb-card-colors">
+                ${['neutral','blue','red','amber','green'].map(col => `<button type="button" class="color-dot c-${col} ${card.color===col?'active':''}" data-color="${col}"></button>`).join('')}
+                <button type="button" class="kb-icon-btn danger" data-del-card="1">${ICONS.trash}</button>
+              </div>
+            </div>
+            <div class="kb-card-editor" contenteditable="true">${card.html}</div>
+          `;
+          const editor = cardEl.querySelector('.kb-card-editor');
+          editor.addEventListener('input', () => { card.html = editor.innerHTML; save('kb_notebooks', notebooks); });
+          cardEl.querySelectorAll('.rt-btn').forEach(b => b.addEventListener('mousedown', (e) => { e.preventDefault(); editor.focus(); document.execCommand(b.dataset.cmd, false, null); card.html = editor.innerHTML; save('kb_notebooks', notebooks); }));
+          cardEl.querySelectorAll('.color-dot').forEach(dot => dot.addEventListener('click', (e) => { e.stopPropagation(); card.color = dot.dataset.color; save('kb_notebooks', notebooks); renderNotebooks(); }));
+          cardEl.querySelector('[data-del-card]').addEventListener('click', (e) => { e.stopPropagation(); currentTab.cards = currentTab.cards.filter(x => x.id !== card.id); focusedCardId = null; save('kb_notebooks', notebooks); renderNotebooks(); });
+          if (selectNewCardId === card.id) { setTimeout(() => editor.focus(), 0); selectNewCardId = null; }
+        } else {
+          cardEl.innerHTML = `<div class="editable-content">${card.html}</div>`;
+          if (isEditing) { cardEl.style.cursor = 'text'; cardEl.addEventListener('click', (e) => { e.stopPropagation(); focusedCardId = card.id; renderNotebooks(); }); }
+        }
+        body.appendChild(cardEl);
+      });
+
+      if (isEditing) {
+        const addBar = document.createElement('div'); addBar.className = 'kb-card-add-bar';
+        addBar.innerHTML = `<span style="font-size:12px;font-weight:700;color:#64748b">Adicionar card:</span><button type="button" class="btn btn-secondary btn-sm" data-add-color="neutral">${ICONS.plus} Neutro</button><button type="button" class="color-dot c-blue" data-add-color="blue"></button><button type="button" class="color-dot c-red" data-add-color="red"></button><button type="button" class="color-dot c-amber" data-add-color="amber"></button><button type="button" class="color-dot c-green" data-add-color="green"></button>`;
+        addBar.querySelectorAll('[data-add-color]').forEach(btn => btn.addEventListener('click', () => {
+          const nc = { id: uid('card'), color: btn.dataset.addColor, html: 'Novo card...' };
+          currentTab.cards.push(nc); focusedCardId = nc.id; selectNewCardId = nc.id; save('kb_notebooks', notebooks); renderNotebooks();
+        }));
+        body.appendChild(addBar);
+      }
+
+      block.appendChild(body); outer.appendChild(block); kbContainer.appendChild(outer);
+    });
+  }
+
+  kbSearchInput.addEventListener('input', renderNotebooks);
+  document.getElementById('kbAddBlockBtn').addEventListener('click', () => {
+    const title = prompt('Título do novo caderno:');
+    if (title && title.trim()) {
+      const nb = { id: uid('nb'), title: title.trim(), open: true, activeTab: '', tabs: [{ id: uid('tab'), name: 'Principal', cards: [] }] };
+      nb.activeTab = nb.tabs[0].id; notebooks.unshift(nb); editingBlockId = nb.id; save('kb_notebooks', notebooks); renderNotebooks();
+    }
+  });
+  renderNotebooks();
+
+  const savedView = load('active_view', 'home');
+  const savedScrollY = load('scroll_y', 0);
+  setActiveView(savedView, false, true);
+  if (savedScrollY > 0) requestAnimationFrame(() => { window.scrollTo({ top: savedScrollY, behavior: 'instant' }); updateBackToTopVisibility(); });
+})();
+</script>
+</body>
+</html>
